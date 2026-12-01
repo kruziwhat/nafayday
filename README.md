@@ -1,6 +1,4 @@
-# ✿ TJos - birthday edition ✿
-
-A fake 2000s computer for TJ's birthday.
+# Nafay Day!!!
 
 - **Edit words, password, playlist, photos:** `js/config.js`
 - **Your files (video, pics):** `assets/` folder
