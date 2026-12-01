@@ -7,7 +7,512 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;700&family=Patrick+Hand&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+/* =========================================================
+   TJos ✿ frutiger aero x windows xp x y2k glitter
+   ========================================================= */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  font-size: 13px;
+  background: #000;
+  color: #222;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; }
+.hidden { display: none !important; }
+.screen { position: fixed; inset: 0; }
+
+/* ---------- glitter text ---------- */
+.glitter {
+  background: linear-gradient(90deg, #ff4fa0, #ffb347, #fff27a, #6ff5c0, #6fb8ff, #c38bff, #ff4fa0);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  filter: drop-shadow(1px 1px 0 rgba(0,0,0,.25));
+}
+@keyframes glit { to { background-position: 300% 0; } }
+
+/* ---------- sparkle cursor + confetti ---------- */
+#sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 99999; }
+#sparkles i {
+  position: absolute; font-style: normal; font-size: 14px;
+  transform: translate(-50%, -50%);
+  animation: spark .9s ease-out forwards;
+  text-shadow: 0 0 6px #fff;
+}
+@keyframes spark { to { transform: translate(-50%, 30px) scale(.2) rotate(120deg); opacity: 0; } }
+.confetti {
+  position: fixed; top: -40px; z-index: 99998; pointer-events: none;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+
+/* =================== BOOT =================== */
+#boot { background: #000; color: #fff; cursor: pointer; z-index: 50; }
+.boot-center { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); text-align: center; }
+.boot-logo { display: flex; align-items: center; gap: 18px; justify-content: center; }
+.boot-orb {
+  width: 92px; height: 92px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,.95) 0 12%, transparent 30%),
+    conic-gradient(from 200deg, #ff4f9a, #ffb33f, #ffe94f, #59e07a, #3fb6ff, #9a6bff, #ff4f9a);
+  box-shadow: 0 0 40px rgba(255,120,200,.6), inset 0 -10px 20px rgba(0,0,0,.25);
+  display: grid; place-items: center;
+}
+.boot-orb span { font-size: 40px; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.4); }
+@keyframes orbspin { to { transform: rotate(360deg); } }
+.boot-word { text-align: left; font-family: "Trebuchet MS", Tahoma, sans-serif; }
+.boot-small { font-size: 14px; opacity: .85; }
+.boot-big { font-size: 64px; font-weight: bold; font-style: italic; line-height: .9; letter-spacing: -2px; }
+.boot-big span { color: #ff8a1f; font-size: 34px; vertical-align: super; margin-left: 4px; }
+.boot-ed { font-family: "Pixelify Sans", monospace; color: #9ad7ff; font-size: 15px; letter-spacing: 2px; }
+.boot-bar {
+  margin: 56px auto 0; width: 170px; height: 20px; border: 2px solid #b2b2b2; border-radius: 4px;
+  overflow: hidden; position: relative; padding: 2px;
+}
+.boot-blocks { position: absolute; top: 2px; left: -50px; display: flex; gap: 2px; animation: blocks 1.6s linear infinite; }
+.boot-blocks i { width: 10px; height: 12px; border-radius: 2px; background: linear-gradient(#a8c9ff, #2a6cff 50%, #1c4fd6 51%, #6aa2ff); }
+@keyframes blocks { to { left: 175px; } }
+.boot-foot { position: absolute; bottom: 24px; left: 30px; right: 30px; display: flex; justify-content: space-between; font-size: 12px; color: #bbb; }
+.boot-skip { font-size: 12px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* =================== XP WELCOME / LOGIN SCREEN =================== */
+#login, #welcome { z-index: 40; display: flex; flex-direction: column; color: #fff; background: #5a7edc; }
+.xp-top { height: 80px; flex: none; background: #00309c; border-bottom: 2px solid; border-image: linear-gradient(90deg, #00309c, #f99736 30%, #f99736 70%, #00309c) 1; }
+.xp-bottom {
+  height: 92px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
+  background: #00309c; border-top: 2px solid; border-image: linear-gradient(90deg, #00309c, #5a7edc 30%, #a9c2f5 50%, #5a7edc 70%, #00309c) 1;
+}
+.xp-mid {
+  flex: 1; display: flex; align-items: center; justify-content: center; position: relative;
+  background: radial-gradient(ellipse at 20% 15%, #a1bcf0 0%, #7b9be6 25%, #5a7edc 60%);
+}
+.xp-left { width: 42%; text-align: right; padding-right: 30px; }
+.xp-logo { font: italic bold 64px "Franklin Gothic Medium", "Trebuchet MS", Arial, sans-serif; letter-spacing: -2px; line-height: 1; }
+.xp-logo span { color: #f99736; font-size: 30px; vertical-align: super; margin-left: 2px; }
+.xp-begin { font: 19px "Franklin Gothic Book", "Trebuchet MS", Tahoma, sans-serif; margin-top: 18px; }
+.xp-divider { width: 1px; align-self: stretch; margin: 60px 0; background: linear-gradient(transparent, #fff 30%, #fff 70%, transparent); opacity: .8; }
+.xp-right { width: 42%; padding-left: 30px; }
+.xp-user {
+  display: flex; align-items: flex-start; gap: 14px; padding: 10px; width: 380px; max-width: 100%; cursor: pointer;
+  border-radius: 8px; border: 1px solid transparent;
+}
+.xp-user:hover { background: rgba(0, 40, 140, .25); }
+.xp-user.on { background: linear-gradient(90deg, #00309c, rgba(0,48,156,0)); border-color: transparent; cursor: default; }
+.xp-pic { width: 64px; height: 64px; flex: none; border: 2px solid #fff; border-radius: 5px; background: #e8ecf8; position: relative; display: grid; place-items: center; overflow: hidden; }
+.xp-user:hover .xp-pic, .xp-user.on .xp-pic { border-color: #f99736; }
+.xp-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.xp-pic img.ok { opacity: 1; }
+.login-pic-fallback { font-size: 36px; }
+.login-name { font: 22px "Franklin Gothic Book", "Trebuchet MS", Tahoma, sans-serif; margin-top: 6px; }
+.xp-plabel { font-size: 12px; margin: 6px 0 4px; }
+.xp-prow { display: flex; align-items: center; gap: 5px; }
+#loginPass { width: 170px; padding: 4px 6px; font-size: 14px; border: 1px solid #00309c; border-radius: 2px; outline: none; }
+.login-go, .login-hint {
+  width: 24px; height: 24px; border-radius: 3px; cursor: pointer; color: #fff; font-weight: bold; font-size: 13px; padding: 0;
+  border: 1px solid #fff; background: linear-gradient(#5fd44f, #2c9a22);
+}
+.login-hint { background: linear-gradient(#3a8bf5, #1d55c4); }
+.login-msg { margin: 10px 0 0 90px; min-height: 20px; }
+.login-msg.bubble {
+  display: inline-block; text-align: left; color: #000; background: #ffffe1;
+  border: 1px solid #000; border-radius: 6px; padding: 8px 10px; font-size: 11px; max-width: 260px;
+}
+.login-msg.err b { color: #000; }
+.xp-off { background: none; border: 0; color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-family: "Franklin Gothic Book", "Trebuchet MS", sans-serif; }
+.xp-off span { width: 30px; height: 30px; border-radius: 4px; border: 1px solid #fff; display: grid; place-items: center; background: linear-gradient(#f2785a, #c42e0c); font-size: 15px; }
+.xp-note { font-size: 12px; text-align: right; line-height: 1.5; }
+.welcome-text { font: italic 60px "Franklin Gothic Medium", "Trebuchet MS", sans-serif; text-shadow: 2px 2px 0 #2a4ea8; }
+
+/* =================== DESKTOP =================== */
+#desktop { z-index: 10; }
+.wallpaper {
+  position: absolute; inset: 0;
+  background: #3a6ea5 url("assets/wallpaper.jpg") center / cover no-repeat;
+}
+
+/* icons */
+#icons {
+  position: absolute; top: 8px; left: 6px; bottom: 44px;
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 78px); grid-auto-columns: 78px;
+  gap: 2px 4px; z-index: 3;
+}
+#trashIcon { position: absolute; right: 10px; bottom: 44px; z-index: 3; }
+.icon { width: 78px; padding: 3px 1px; text-align: center; cursor: pointer; }
+.ico { width: 34px; height: 34px; margin: 0 auto 3px; display: grid; place-items: center; position: relative; }
+.ico img { width: 32px; height: 32px; image-rendering: auto; }
+.ico span { font-size: 28px; line-height: 1; filter: drop-shadow(1px 1px 1px rgba(0,0,0,.45)); }
+.icon.has-img .ico span { display: none; }
+.icon label {
+  display: inline; color: #fff; font: 11px Tahoma, sans-serif; line-height: 1.25; cursor: pointer; padding: 0 2px;
+  text-shadow: 1px 1px 1px #000;
+}
+.icon.sel .ico { filter: brightness(.7) sepia(1) hue-rotate(180deg) saturate(3); }
+.icon.sel label { background: #316ac5; text-shadow: none; outline: 1px dotted #fff; }
+
+/* =================== TASKBAR =================== */
+#taskbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 36px; z-index: 9000;
+  display: flex; align-items: center;
+  background: linear-gradient(#3f8cf3 0%, #2563d9 8%, #245fd6 40%, #1d50c4 88%, #1941a5 100%);
+  border-top: 1px solid #0c3aa0;
+  box-shadow: inset 0 1px 0 #6aa8ff;
+}
+#startBtn {
+  height: 100%; padding: 0 20px 0 10px; display: flex; align-items: center; gap: 6px; cursor: pointer;
+  border: 0; border-radius: 0 14px 14px 0; color: #fff;
+  background: linear-gradient(#5fd44f 0%, #3bb22f 10%, #2f9e25 50%, #24871b 90%, #3eaa33 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.6), 2px 0 4px rgba(0,0,0,.35);
+  font: italic bold 19px "Trebuchet MS", sans-serif; text-shadow: 1px 1px 2px rgba(0,0,0,.5);
+}
+#startBtn:hover { filter: brightness(1.1); }
+.start-heart { font-style: normal; color: #ff5aa8; background: #fff; border-radius: 50%; width: 22px; height: 22px; display: grid; place-items: center; font-size: 14px; text-shadow: none; }
+.quick { display: flex; gap: 6px; padding: 0 10px; border-right: 1px solid rgba(0,0,0,.25); font-size: 15px; }
+#tasks { flex: 1; display: flex; gap: 3px; padding: 0 6px; overflow: hidden; }
+.task {
+  max-width: 170px; min-width: 0; flex: 1 1 170px; height: 28px; display: flex; align-items: center; gap: 6px;
+  padding: 0 8px; border-radius: 3px; border: 1px solid #1747a8; cursor: pointer;
+  background: linear-gradient(#5d9bff, #3a7cf0 50%, #2f6be0);
+  color: #fff; font-size: 12px; text-align: left; box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+.task.on { background: linear-gradient(#1d4fb8, #2a62d3); box-shadow: inset 0 2px 3px rgba(0,0,0,.35); }
+.tk-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tray {
+  height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #fff; font-size: 12px;
+  background: linear-gradient(#18a8f5, #0e8de0 50%, #0b7fd0);
+  border-left: 1px solid #0a4fa0; box-shadow: inset 1px 0 0 #5fc8ff;
+}
+
+/* =================== START MENU =================== */
+#startmenu {
+  position: absolute; left: 0; bottom: 36px; width: 380px; max-width: 98vw; z-index: 9100;
+  border-radius: 8px 8px 0 0; overflow: hidden;
+  border: 1px solid #1c56d4; box-shadow: 4px 0 18px rgba(0,0,0,.45);
+}
+@keyframes smup { from { transform: translateY(20px); opacity: 0; } }
+.sm-head {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: #fff; font-size: 17px;
+  background: linear-gradient(#1f6ce8, #3a8bf5 50%, #1f63da);
+  text-shadow: 1px 1px 2px rgba(0,0,0,.5);
+}
+.sm-pic { width: 46px; height: 46px; border-radius: 6px; border: 2px solid #fff; background: #ffe7f3; position: relative; display: grid; place-items: center; overflow: hidden; font-size: 26px; }
+.sm-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sm-cols { display: flex; background: #fff; }
+.sm-left, .sm-right { flex: 1; padding: 6px 4px; }
+.sm-right { background: #d3e5fa; border-left: 1px solid #95bdee; }
+.sm-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 3px; cursor: pointer; font-size: 12px; }
+.sm-right .sm-item { font-weight: bold; color: #0a246a; }
+.sm-item:hover { background: #316ac5; color: #fff; }
+.sm-ico { font-size: 20px; }
+.sm-all { margin-top: 6px; padding: 6px 8px; border-top: 1px solid #ddd; font-weight: bold; text-align: center; color: #333; }
+.sm-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 8px; background: linear-gradient(#3a7fea, #1e5bcf); }
+.sm-foot button { background: none; border: 0; color: #fff; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.sm-foot button span { background: linear-gradient(#ffb04a, #e8620c); width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; border: 1px solid #fff; }
+.sm-foot button:last-child span { background: linear-gradient(#ff6a5a, #c4170a); }
+.sm-foot button:hover { text-decoration: underline; }
+
+/* =================== WINDOWS (luna) =================== */
+#windows { position: absolute; inset: 0 0 36px 0; pointer-events: none; z-index: 100; }
+.win {
+  position: absolute; pointer-events: auto; display: flex; flex-direction: column;
+  background: #ece9d8; border: 3px solid #0831d9; border-top: 0;
+  border-radius: 8px 8px 3px 3px;
+  box-shadow: 3px 6px 22px rgba(0,20,70,.45);
+}
+.win.opening { animation: winOpen .25s ease-out; }
+.win.closing { animation: winClose .18s ease-in forwards; }
+@keyframes winOpen { from { transform: scale(.85); opacity: 0; } }
+@keyframes winClose { to { transform: scale(.85); opacity: 0; } }
+.win.min { display: none; }
+.win.max { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; }
+.win:not(.active) { border-color: #7a96df; }
+.titlebar {
+  height: 30px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 8px;
+  border-radius: 7px 7px 0 0; cursor: default; touch-action: none;
+  background: linear-gradient(#0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #0053ee 94%, #0041b9 100%);
+  margin: 0 -3px; color: #fff;
+}
+.win:not(.active) .titlebar { background: linear-gradient(#a6bdf5, #7a96df 50%, #8ca5e8); }
+.t-icon { font-size: 15px; }
+.t-title { flex: 1; font: bold 13px "Trebuchet MS", sans-serif; text-shadow: 1px 1px 1px #0a1f6b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-btns { display: flex; gap: 2px; }
+.t-btns button {
+  width: 22px; height: 22px; border-radius: 3px; border: 1px solid #fff; cursor: pointer; color: #fff;
+  font-weight: bold; font-size: 12px; line-height: 1; padding: 0;
+  background: linear-gradient(135deg, #5c9bff, #2a64e8 50%, #1c4fd0);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.5);
+}
+.t-btns .b-close { background: linear-gradient(135deg, #f19781, #e5532f 50%, #c33410); }
+.t-btns button:hover { filter: brightness(1.2); }
+.win-body { flex: 1; overflow: auto; position: relative; user-select: text; }
+
+.xp-btn {
+  font: 12px Tahoma, sans-serif; padding: 4px 12px; min-width: 70px; cursor: pointer;
+  border: 1px solid #003c74; border-radius: 3px; color: #000;
+  background: linear-gradient(#fff, #ecebe6 80%, #d6d0c5);
+  box-shadow: inset 0 -1px 0 #c9c4b7;
+}
+.xp-btn:hover { box-shadow: inset 0 0 0 2px #f8b636; }
+.xp-btn:active { background: linear-gradient(#e3e1d9, #f3f2ee); }
+.xp-btn.pink { background: linear-gradient(#fff0f8, #ffc8e5 60%, #ff9fd0); border-color: #c2407f; }
+.xp-btn.on { box-shadow: inset 0 0 0 2px #316ac5; background: linear-gradient(#e6f0ff, #c7dcff); }
+select, input[type=text] { font: 12px Tahoma, sans-serif; padding: 3px 4px; border: 1px solid #7f9db9; }
+
+/* dialog */
+.skin-dialog .win-body { display: flex; flex-direction: column; justify-content: space-between; padding: 14px; }
+.dlg { display: flex; gap: 14px; align-items: flex-start; }
+.dlg-ico { font-size: 34px; }
+.dlg-msg { font-size: 12.5px; line-height: 1.45; padding-top: 4px; }
+.dlg-btns { display: flex; justify-content: center; gap: 8px; }
+
+/* =================== APP: NOTE =================== */
+.skin-note .win-body { display: flex; flex-direction: column; background: #fff; }
+.note-menu { display: flex; gap: 14px; padding: 3px 8px; background: #ece9d8; border-bottom: 1px solid #ccc; font-size: 12px; }
+.note-paper {
+  flex: 1; overflow: auto; padding: 22px 26px 26px 54px; position: relative;
+  background:
+    linear-gradient(90deg, transparent 40px, #ffb3d1 40px, #ffb3d1 42px, transparent 42px),
+    repeating-linear-gradient(#fffafd 0 27px, #cfe3ff 27px 28px);
+  font: 21px/28px "Patrick Hand", "Comic Sans MS", cursive; color: #3a2a6a;
+}
+.note-paper h2 { font: 700 26px/34px "Pixelify Sans", monospace; margin: 0 0 14px; }
+.note-text { white-space: pre-wrap; min-height: 100px; }
+
+.note-text.done::after { content: ""; }
+.note-sign { margin-top: 14px; text-align: right; color: #e0368a; font-size: 24px; }
+.note-sign.show { opacity: 1; }
+.note-stickers { display: none; }
+.note-stickers span { position: absolute; font-size: 26px; color: #ff8cc6; animation: bob 3s ease-in-out infinite; }
+.note-stickers span:nth-child(1) { right: 18px; top: 14px; }
+.note-stickers span:nth-child(2) { right: 52px; top: 48px; color: #ffcf3f; animation-delay: -1s; }
+.note-stickers span:nth-child(3) { right: 22px; bottom: 20px; color: #8fd0ff; animation-delay: -2s; }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(10deg); } }
+.note-bar { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: #ece9d8; border-top: 1px solid #ccc; font-size: 11px; }
+.heart-float { position: absolute; pointer-events: none; font-size: 18px; animation: hf 3s ease-out forwards; }
+@keyframes hf { to { transform: translateY(-160px) scale(1.4); opacity: 0; } }
+
+/* =================== APP: MEDIA PLAYER =================== */
+.skin-media { border-color: #2a3550; }
+.skin-media .titlebar { background: linear-gradient(#5a6a8a, #26314d 50%, #1a2338); }
+.skin-media .win-body { background: linear-gradient(#2c3a5c, #0e1527); display: flex; flex-direction: column; padding: 8px; gap: 8px; color: #cfe2ff; }
+.wmp-screen { flex: 1; background: #000; border-radius: 6px; border: 2px solid #4d5f88; position: relative; overflow: hidden; display: grid; place-items: center; min-height: 0; }
+.wmp-screen video { width: 100%; height: 100%; object-fit: contain; }
+.wmp-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: radial-gradient(circle, #3a1b5e, #05030f); }
+.wmp-cake { font-size: 70px; }
+.wmp-hb { font: 16px "Press Start 2P", monospace; text-align: center; line-height: 1.6; }
+.wmp-note { font: 15px "VT323", monospace; color: #9aa9d6; }
+.wmp-info { background: #000; border: 1px inset #4d5f88; border-radius: 3px; overflow: hidden; height: 22px; font: 17px/20px "VT323", monospace; color: #5dff9b; white-space: nowrap; }
+.wmp-info span { padding-left: 8px; }
+@keyframes wmpscroll { to { transform: translateX(-100%); } }
+.wmp-controls { display: flex; align-items: center; gap: 8px; }
+.wmp-play {
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px; color: #fff;
+  border: 2px solid #9fb8e8; background: radial-gradient(circle at 50% 30%, #8fd0ff, #1f5ed8 60%, #0d2f7a);
+  box-shadow: 0 0 10px rgba(100,170,255,.6);
+}
+.wmp-controls input[type=range] { flex: 1; accent-color: #5d9bff; }
+.wmp-controls .vol { flex: 0 0 70px; }
+.wmp-viz { display: flex; gap: 2px; align-items: flex-end; height: 22px; }
+.wmp-viz { display: none; }
+@keyframes viz { from { height: 3px; } to { height: 22px; } }
+
+/* =================== APP: MUSIC (mp3 player) =================== */
+.skin-music .win-body { background: radial-gradient(circle at 30% 0%, #ffe3f4, #c9b6ff 55%, #8fc8ff); padding: 14px; }
+.mp3 {
+  max-width: 380px; margin: 0 auto; border-radius: 26px; padding: 14px;
+  background: linear-gradient(145deg, #fdfdfd, #c9ccd6 45%, #eef0f6 60%, #aeb3c2);
+  border: 1px solid #8a8fa0;
+  box-shadow: 0 10px 24px rgba(60,40,120,.35), inset 0 2px 0 #fff, inset 0 -3px 6px rgba(0,0,0,.15);
+}
+.mp3-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.mp3-brand { font: italic bold 16px "Trebuchet MS", sans-serif; color: #4a4f66; letter-spacing: 1px; }
+.mp3-brand small { font-size: 10px; background: #ff4fa0; color: #fff; padding: 1px 5px; border-radius: 6px; font-style: normal; }
+.mp3-batt { font-family: "VT323", monospace; font-size: 16px; color: #3a9a3a; }
+.mp3-lcd {
+  background: linear-gradient(#b9e8ff, #7cc6f2); border: 3px solid #5a6178; border-radius: 8px; padding: 6px 8px;
+  box-shadow: inset 0 0 10px rgba(0,40,80,.4); margin-bottom: 10px; overflow: hidden;
+}
+.lcd-scroll { font: 19px "VT323", monospace; color: #0b2a4a; white-space: nowrap; overflow: hidden; }
+.lcd-scroll { white-space: normal; }
+.mp3-viz { display: flex; gap: 3px; align-items: flex-end; height: 26px; margin-top: 4px; }
+.mp3-viz { display: none; }
+.mp3 iframe { width: 100%; height: 352px; border: 0; border-radius: 12px; background: #222; display: block; }
+.mp3-btns { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.mp3-btns span {
+  width: 44px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 13px; color: #4a4f66;
+  background: linear-gradient(#fff, #d6d9e2); border: 1px solid #9aa0b3; box-shadow: 0 2px 3px rgba(0,0,0,.2);
+}
+.mp3-tip { text-align: center; font-size: 10.5px; color: #5a5f78; margin-top: 8px; }
+
+/* =================== APP: PHOTOS =================== */
+.skin-photos .win-body { background: #fff0f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='8' y='26' font-size='16' fill='%23ffd1e8'%3E%E2%99%A1%3C/text%3E%3C/svg%3E"); padding: 16px; }
+.pol-grid { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+.pol { width: 150px; background: #fff; padding: 9px 9px 30px; box-shadow: 0 4px 12px rgba(120,40,90,.25); cursor: pointer; position: relative; transition: transform .2s; }
+.pol:nth-child(odd) { transform: rotate(-3deg); }
+.pol:nth-child(even) { transform: rotate(2.5deg); }
+
+.pol::before { content: ""; position: absolute; top: -8px; left: 50%; width: 56px; height: 18px; transform: translateX(-50%) rotate(-4deg); background: rgba(255,170,210,.75); }
+.pol img, .pol .ph { width: 132px; height: 132px; object-fit: cover; display: block; background: linear-gradient(135deg, #ffd6ec, #d7e8ff); }
+.pol .ph { display: grid; place-items: center; text-align: center; font-size: 10px; color: #a0527a; padding: 8px; }
+.pol p { margin: 6px 0 0; font: 17px "Patrick Hand", cursive; text-align: center; color: #555; position: absolute; left: 0; right: 0; bottom: 5px; }
+.viewer { position: absolute; inset: 0; background: rgba(20,0,30,.9); display: flex; align-items: center; justify-content: center; gap: 10px; z-index: 5; }
+.viewer img { max-width: 80%; max-height: 85%; border: 6px solid #fff; box-shadow: 0 0 30px rgba(255,120,200,.5); }
+.viewer .ph { width: 60%; height: 60%; display: grid; place-items: center; background: #fff; color: #a0527a; }
+.viewer button { font-size: 22px; background: rgba(255,255,255,.2); border: 1px solid #fff; color: #fff; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; }
+.viewer .vclose { position: absolute; top: 10px; right: 10px; }
+.viewer .vcap { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; color: #fff; font: 22px "Patrick Hand", cursive; }
+
+/* =================== APP: CAMERA =================== */
+.skin-camera .win-body { background: repeating-linear-gradient(45deg, #ffd1ea 0 14px, #ffe4f2 14px 28px); padding: 12px; }
+.booth { max-width: 520px; margin: 0 auto; text-align: center; }
+.booth-head { font: 14px "Press Start 2P", monospace; color: #fff; text-shadow: 2px 2px 0 #e0368a, 4px 4px 0 #7a3cff; margin-bottom: 10px; }
+.booth-stage { position: relative; border: 8px solid #fff; border-radius: 6px; box-shadow: 0 6px 18px rgba(120,0,70,.35); background: #222; aspect-ratio: 4/3; overflow: hidden; }
+.booth-stage video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.booth-count { position: absolute; inset: 0; display: grid; place-items: center; font: 70px "Press Start 2P", monospace; color: #fff; text-shadow: 4px 4px 0 #ff4fa0; pointer-events: none; }
+.booth-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+.booth-err { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 16px "VT323", monospace; padding: 20px; }
+.booth-filters, .booth-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+.booth-out { margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.booth-out img { max-width: 100%; max-height: 420px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.booth-out a { font: 12px "Press Start 2P", monospace; color: #c2007a; }
+
+/* =================== APP: JIGSAW =================== */
+.skin-jigsaw .win-body { background: linear-gradient(#d4f4ff, #fef0ff); padding: 10px; }
+.jig-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-bottom: 10px; font-size: 12px; }
+.jig-bar label.xp-btn input { display: none; }
+.jig-moves { font: 18px "VT323", monospace; background: #000; color: #7dff6a; padding: 1px 8px; border-radius: 3px; }
+.jig-board { margin: 0 auto; display: grid; gap: 2px; padding: 4px; background: #fff; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,60,120,.25); width: max-content; }
+.jig-tile { cursor: pointer; border-radius: 2px; transition: transform .12s, box-shadow .12s; background-repeat: no-repeat; }
+
+.jig-tile.pick { box-shadow: 0 0 0 3px #ff4fa0, 0 0 14px #ff4fa0; transform: scale(.94); }
+.jig-tile.right { box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+.jig-hint { text-align: center; margin-top: 8px; font: 15px "VT323", monospace; color: #555; }
+
+/* =================== APP: SUDOKU =================== */
+.skin-sudoku .win-body { background: #c0c0c0; padding: 10px; font-family: "Pixelify Sans", monospace; }
+.sdk-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sdk-lcd { background: #000; color: #ff3030; font: 22px "VT323", monospace; padding: 0 8px; border: 2px inset #808080; min-width: 64px; text-align: center; }
+.sdk-stats { font-size: 13px; }
+.sdk-stats b { color: #0a246a; }
+.sdk-grid {
+  display: grid; grid-template-columns: repeat(9, 1fr); width: min(100%, 396px); aspect-ratio: 1; margin: 0 auto;
+  border: 3px solid #222; background: #222; gap: 1px;
+}
+.sdk-cell {
+  background: #fff; display: grid; place-items: center; cursor: pointer;
+  font: 20px "Pixelify Sans", monospace; color: #1f45c4;
+}
+.sdk-cell.given { color: #111; font-weight: 700; background: #f2f2f2; }
+.sdk-cell.peer { background: #e6efff; }
+.sdk-cell.same { background: #ffd6ec; }
+.sdk-cell.sel { background: #ffe27a; }
+.sdk-cell.bad { color: #e00; background: #ffd0d0; }
+.sdk-cell.br { border-right: 3px solid #222; }
+.sdk-cell.bb { border-bottom: 3px solid #222; }
+.sdk-pad { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 10px; }
+.sdk-pad button {
+  width: 36px; height: 36px; font: 18px "Pixelify Sans", monospace; cursor: pointer;
+  background: #c0c0c0; border: 2px outset #fff;
+}
+.sdk-pad button:active { border-style: inset; }
+.sdk-hearts { font-size: 18px; letter-spacing: 2px; color: #ff2f7a; }
+
+/* =================== APP: CHESS =================== */
+.skin-chess .win-body { background: #262421; color: #eee; display: flex; gap: 12px; padding: 12px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.chess-board {
+  display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: min(460px, 100%); aspect-ratio: 1;
+  border: 6px solid #4b3a2a; border-radius: 4px; box-shadow: 0 8px 20px rgba(0,0,0,.6);
+  user-select: none;
+}
+.sq { position: relative; display: grid; place-items: center; cursor: pointer; }
+.sq.l { background: #eeeed2; }
+.sq.d { background: #769656; }
+.sq.last { box-shadow: inset 0 0 0 100px rgba(255,235,80,.45); }
+.sq.sel { box-shadow: inset 0 0 0 100px rgba(255,200,60,.65); }
+.sq.check { background: radial-gradient(circle, #ff3b3b 10%, rgba(255,0,0,.4) 60%, transparent 80%); }
+.sq .dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(0,0,0,.2); }
+.sq .ring { position: absolute; inset: 6%; border-radius: 50%; border: 5px solid rgba(0,0,0,.2); }
+.sq .coord { position: absolute; font: bold 10px Tahoma, sans-serif; opacity: .8; }
+.sq .coord.f { right: 3px; bottom: 1px; }
+.sq .coord.r { left: 3px; top: 1px; }
+.sq.l .coord { color: #769656; } .sq.d .coord { color: #eeeed2; }
+.pc { font-size: min(7.4vw, 46px); line-height: 1; z-index: 1; font-family: "Segoe UI Symbol", "DejaVu Sans", "Arial Unicode MS", serif; }
+.pc.w { color: #fff; text-shadow: 0 0 1px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 3px 4px rgba(0,0,0,.5); }
+.pc.b { color: #1d1d1d; text-shadow: 0 0 1px #fff, 0 2px 3px rgba(0,0,0,.5); }
+.chess-side { width: 260px; max-width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.chess-title { font: 13px "Press Start 2P", monospace; color: #fff; text-align: center; text-shadow: 2px 2px 0 #769656; }
+.chess-tabs { display: flex; gap: 3px; }
+.chess-tabs button { flex: 1; padding: 6px 2px; font-size: 11px; background: #3c3a37; color: #ccc; border: 0; border-radius: 4px; cursor: pointer; }
+.chess-tabs button.on { background: #81b64c; color: #fff; font-weight: bold; }
+.chess-panel { background: #312e2b; border-radius: 6px; padding: 10px; font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
+.chess-panel input { width: 100%; background: #1f1e1c; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 6px; }
+.cbtn { background: #81b64c; color: #fff; border: 0; border-radius: 5px; padding: 8px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #45753c; font-size: 12px; }
+.cbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #45753c; }
+.cbtn.grey { background: #4a4744; box-shadow: 0 3px 0 #2b2926; }
+.chess-status { background: #1f1e1c; border-radius: 6px; padding: 8px; text-align: center; font-weight: bold; min-height: 34px; }
+.chess-row { display: flex; gap: 6px; }
+.chess-row .cbtn { flex: 1; }
+.chess-rec { background: #312e2b; border-radius: 6px; padding: 8px; font-size: 11.5px; }
+.chess-rec .wld { display: flex; justify-content: space-around; font: 13px "Press Start 2P", monospace; margin: 4px 0 6px; }
+.wld .w { color: #81b64c; } .wld .l { color: #e2504c; } .wld .d { color: #bbb; }
+.chess-hist { max-height: 120px; overflow: auto; }
+.chess-hist div { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid #3c3a37; }
+.linkbox { font-size: 10.5px; word-break: break-all; background: #1f1e1c; padding: 6px; border-radius: 4px; color: #9fd06b; }
+
+/* =================== APP: SNAKE =================== */
+.skin-snake .win-body { background: #5a5a5a; display: flex; flex-direction: column; align-items: center; padding: 12px; gap: 8px; }
+.snk-shell { background: linear-gradient(#3b4a7a, #22305a); padding: 14px 14px 10px; border-radius: 18px 18px 40px 40px; box-shadow: 0 8px 18px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.3); text-align: center; }
+.snk-shell canvas { display: block; width: min(300px, 70vw); aspect-ratio: 1; image-rendering: pixelated; border: 4px solid #1a2240; border-radius: 4px; }
+.snk-score { display: flex; justify-content: space-between; font: 10px "Press Start 2P", monospace; color: #c5d6ff; margin-top: 8px; }
+.snk-pad { display: grid; grid-template-columns: repeat(3, 40px); gap: 4px; margin-top: 8px; justify-content: center; }
+.snk-pad button { height: 34px; border-radius: 8px; border: 0; background: #11182f; color: #c5d6ff; font-size: 16px; cursor: pointer; }
+.snk-pad button:active { background: #000; }
+.snk-brand { font: italic bold 12px "Trebuchet MS", sans-serif; color: #c5d6ff; margin-bottom: 6px; letter-spacing: 2px; }
+
+/* =================== APP: IQBAL =================== */
+.skin-iqbal .win-body { background: #f4e7c8 radial-gradient(circle at 50% 0, #fff6df, #e9d4a5 90%); color: #3b2a14; }
+.iq-head { text-align: center; padding: 14px 10px 6px; border-bottom: 2px double #b99a5a; }
+.iq-head h2 { margin: 0; font: 700 26px/2.1 "Noto Nastaliq Urdu", serif; color: #5b3a12; }
+.iq-head p { margin: 0; font-size: 12px; font-style: italic; }
+.iq-tabs { display: flex; justify-content: center; gap: 6px; padding: 8px; flex-wrap: wrap; }
+.iq-tabs button { background: #fff8e6; border: 1px solid #b99a5a; border-radius: 14px; padding: 4px 12px; cursor: pointer; font-size: 12px; color: #5b3a12; }
+.iq-tabs button.on { background: #5b3a12; color: #fff3d4; }
+.iq-list { padding: 6px 16px 20px; }
+.iq-intro { text-align: center; font-size: 12.5px; margin: 0 0 12px; font-style: italic; }
+.stanza { background: rgba(255,255,255,.5); border: 1px solid #d8c08a; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(120,80,20,.12); }
+.st-num { font: 11px "Press Start 2P", monospace; color: #9b7a3a; margin-bottom: 6px; }
+.st-urdu { direction: rtl; text-align: center; font: 19px/2.3 "Noto Nastaliq Urdu", serif; color: #2b1a06; }
+.st-roman { text-align: center; font-style: italic; font-size: 13px; line-height: 1.6; color: #6b4b1e; margin-top: 6px; }
+.st-eng { text-align: center; font: 15px/1.5 Georgia, serif; margin-top: 8px; border-top: 1px dashed #c9ab6e; padding-top: 8px; }
+.iq-more { text-align: center; font-size: 11.5px; color: #7a5a24; }
+
+/* =================== APP: TRASH =================== */
+.skin-trash .win-body { background: #fff; display: flex; flex-direction: column; }
+.tr-bar { display: flex; gap: 6px; padding: 6px; background: #ece9d8; border-bottom: 1px solid #ccc; flex-wrap: wrap; }
+.tr-wrap { display: flex; flex: 1; min-height: 0; }
+.tr-side { width: 150px; background: linear-gradient(#7ba2e7, #6375d6); padding: 10px; color: #fff; font-size: 11px; }
+.tr-side .box { background: #fff; color: #0a246a; border-radius: 4px; padding: 8px; }
+.tr-files { flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; padding: 10px; overflow: auto; }
+.tr-file { width: 96px; text-align: center; cursor: pointer; padding: 4px; border-radius: 3px; font-size: 11px; word-wrap: break-word; }
+.tr-file:hover { background: #e3ecfb; }
+.tr-file span { font-size: 32px; display: block; filter: grayscale(.3); }
+
+/* =================== MOBILE =================== */
+@media (max-width: 720px) {
+  #icons { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, 78px); grid-template-rows: none; grid-auto-rows: 78px; right: 8px; }
+  .xp-left { display: none; } .xp-divider { display: none; } .xp-right { width: 100%; padding: 0 16px; }
+  .quick, .tray span:not(#trayClock) { display: none; }
+  .skin-chess .win-body { flex-direction: column; align-items: center; }
+  .tr-side { display: none; }
+}
+
+</style>
 </head>
 <body>
 
@@ -103,24 +608,1316 @@
   </div>
 
   
-  <!-- libraries (stored locally so nothing breaks) -->
-  <script src="lib/chess.js"></script>
-  <script src="lib/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script>
+/* =========================================================
+   ✿ CONFIG ✿  - everything you'll want to change is HERE
+   ========================================================= */
+const CONFIG = {
+  herName: "Khadija",
+  hisName: "Nafay",
 
-  <!-- the site -->
-  <script src="js/config.js"></script>
-  <script src="js/os.js"></script>
-  <script src="js/apps/note.js"></script>
-  <script src="js/apps/video.js"></script>
-  <script src="js/apps/music.js"></script>
-  <script src="js/apps/photos.js"></script>
-  <script src="js/apps/camera.js"></script>
-  <script src="js/apps/jigsaw.js"></script>
-  <script src="js/apps/sudoku.js"></script>
-  <script src="js/apps/chessgame.js"></script>
-  <script src="js/apps/snake.js"></script>
-  <script src="js/apps/iqbal.js"></script>
-  <script src="js/apps/trash.js"></script>
-  <script>OS.start();</script>
+  // login screen
+  password: "Khadija123",
+  hint: "I ♥ dJ",
+  userPic: "assets/tj.jpg",          // his picture on the login screen (optional)
+
+  // pop-up video right after login
+  video: "assets/birthday.mp4",       // drop your video in the assets folder with this name
+  videoSeconds: 15,                   // minimizes itself after this many seconds
+
+  // music player
+  spotifyPlaylist: "2D0l3wtPYFjYpzycTaVLGq",
+
+  // jigsaw (he can also upload his own pic inside the game)
+  puzzleImage: "assets/puzzle.jpg",
+
+  // photo album - add as many as you want
+  photos: [
+    { src: "assets/photos/1.jpg", caption: "us being us" },
+    { src: "assets/photos/2.jpg", caption: "that one day" },
+    { src: "assets/photos/3.jpg", caption: "my fav pic of u" },
+    { src: "assets/photos/4.jpg", caption: "core memory" },
+  ],
+
+  // the birthday letter (use `backticks` so you can write on multiple lines)
+  noteTitle: "happy birthday nafay!!",
+  note: `hiii birthday boy ♡
+
+this is just a preview so you can see how the letter types itself out - Khadija will swap in the real words soon.
+
+happy birthday to my favourite person!! i made you a whole little computer from 2006 because a normal card was way too boring for you.
+
+go click around. play chess with me. lose at sudoku. look at our pictures. listen to our songs.
+
+i hope this year is the best one yet.`,
+  noteSign: "- yours, K ♥",
+};
+
+/* =========================================================
+   TJos - the fake 2000s operating system
+   (boot -> login -> desktop -> windows -> taskbar)
+   ========================================================= */
+const OS = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const APPS = {};
+  const ORDER = [];
+  const wins = {};
+  let z = 20;
+  let guest = false;
+
+  /* ---------- tiny save system (stays in the browser) ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("tjos_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("tjos_" + k, JSON.stringify(v)); } catch (e) {} },
+  };
+
+  /* ---------- sounds (made in code, no files needed) ---------- */
+  let ac;
+  function audio() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function tone(freq, start, dur, type = "sine", vol = 0.12) {
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = freq;
+    const t = a.currentTime + start;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  const sfx = {
+    startup() {
+      tone(261.63, 0, 2.2, "triangle", 0.07);
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * 0.14, 1.4, "sine", 0.1));
+      tone(1567.98, 0.8, 1.6, "sine", 0.05);
+    },
+    click() { tone(1200, 0, 0.05, "square", 0.02); },
+    pop() { tone(660, 0, 0.08, "sine", 0.08); tone(990, 0.05, 0.1, "sine", 0.06); },
+    error() { tone(440, 0, 0.22, "square", 0.05); tone(330, 0.12, 0.3, "square", 0.05); },
+    ding() { tone(1318.5, 0, 0.5, "sine", 0.1); tone(1975.5, 0.08, 0.6, "sine", 0.06); },
+    win() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.28, "square", 0.04)); },
+    melody() {
+      // "Happy Birthday" (public domain tune)
+      const N = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+      const song = [["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
+        ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
+        ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],
+        ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",2.5]];
+      let t = 0; const beat = 0.42;
+      song.forEach(([n, b]) => { tone(N[n], t, b * beat * 0.95, "square", 0.04); tone(N[n] * 2, t, b * beat * 0.9, "sine", 0.03); t += b * beat; });
+      return t;
+    },
+  };
+
+  /* ---------- helpers ---------- */
+  function show(sel) { $(sel).classList.remove("hidden"); }
+  function hide(sel) { $(sel).classList.add("hidden"); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+  function confetti() { /* no animations in the "real" version */ }
+
+  /* ---------- BOOT ---------- */
+  function start() {
+    const params = new URLSearchParams(location.search);
+    buildDesktop();
+    if (params.get("chess")) {           // a friend opened a chess invite link
+      guest = true;
+      $("#boot").classList.add("hidden");
+      enterDesktop();
+      openApp("chess");
+      return;
+    }
+    let done = false;
+    const next = () => { if (done) return; done = true; hide("#boot"); showLogin(); };
+    setTimeout(next, 4800);
+    $("#boot").addEventListener("click", next);
+  }
+
+  /* ---------- LOGIN ---------- */
+  function showLogin() {
+    show("#login");
+    $(".login-name").textContent = CONFIG.hisName;
+    const pic = $("#loginPic");
+    pic.onload = () => pic.classList.add("ok");
+    pic.src = CONFIG.userPic;
+    const pass = $("#loginPass");
+    const msg = $("#loginMsg");
+    $("#loginForm").classList.add("hidden");
+    $("#xpUser").classList.remove("on");
+    $("#xpUser").onclick = () => {
+      $("#xpUser").classList.add("on");
+      $("#loginForm").classList.remove("hidden");
+      setTimeout(() => pass.focus(), 50);
+    };
+    $(".xp-off").onclick = () => { hide("#login"); show("#shutdown"); };
+
+    $(".login-hint").onclick = () => {
+      audio(); sfx.pop();
+      msg.className = "login-msg bubble";
+      msg.innerHTML = `<b>Password hint:</b> ${esc(CONFIG.hint)}`;
+    };
+    $("#loginForm").onsubmit = e => {
+      e.preventDefault();
+      audio();
+      if (pass.value === CONFIG.password) {
+        hide("#login");
+        show("#welcome");
+        sfx.startup();
+        setTimeout(() => {
+          hide("#welcome");
+          enterDesktop();
+          setTimeout(() => openApp("video", { auto: true }), 700);
+        }, 2200);
+      } else {
+        sfx.error();
+        msg.className = "login-msg bubble err";
+        msg.innerHTML = `<b>The password is incorrect.</b><br>Make sure caps lock is off, or click <b>?</b> for a hint.`;
+        pass.select();
+      }
+    };
+  }
+
+  /* ---------- DESKTOP ---------- */
+  function buildDesktop() {
+    // icons
+    const box = $("#icons");
+    ORDER.forEach(id => {
+      const a = APPS[id];
+      const el = makeIcon(id, a);
+      if (id === "trash") $("#trashIcon").appendChild(el); else box.appendChild(el);
+    });
+    // clock
+    const tick = () => {
+      const d = new Date();
+      const t = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      $("#trayClock").textContent = t;
+    };
+    tick(); setInterval(tick, 10000);
+    // start menu
+    buildStart();
+    $("#startBtn").onclick = e => { e.stopPropagation(); sfx.click(); $("#startmenu").classList.toggle("hidden"); };
+    document.addEventListener("pointerdown", e => {
+      if (!e.target.closest("#startmenu") && !e.target.closest("#startBtn")) hide("#startmenu");
+      if (!e.target.closest(".icon")) document.querySelectorAll(".icon.sel").forEach(i => i.classList.remove("sel"));
+    });
+    // shutdown screen click -> login
+    $("#shutdown").onclick = () => { hide("#shutdown"); showLogin(); };
+  }
+
+  function makeIcon(id, a) {
+    const el = document.createElement("div");
+    el.className = "icon";
+    el.innerHTML = `<div class="ico"><img src="assets/icons/${id}.png" alt=""><span>${a.icon}</span></div><label>${esc(a.label || a.title)}</label>`;
+    const im = el.querySelector("img");
+    im.onload = () => el.classList.add("has-img");
+    im.onerror = () => im.remove();
+    const touch = matchMedia("(pointer: coarse)").matches;
+    el.addEventListener("click", () => {
+      document.querySelectorAll(".icon.sel").forEach(i => i.classList.remove("sel"));
+      el.classList.add("sel");
+      if (touch) openApp(id);
+    });
+    el.addEventListener("dblclick", () => openApp(id));
+    return el;
+  }
+
+  function enterDesktop() {
+    show("#desktop");
+    if (guest) {
+      document.body.classList.add("guest");
+      show("#guestBanner");
+    }
+  }
+
+  function buildStart() {
+    const left = ORDER.filter(id => id !== "trash").slice(0, 6);
+    const right = ORDER.filter(id => !left.includes(id));
+    const item = id => `<div class="sm-item" data-app="${id}"><span class="sm-ico">${APPS[id].icon}</span>${esc(APPS[id].title)}</div>`;
+    $("#startmenu").innerHTML = `
+      <div class="sm-head"><div class="sm-pic"><img src="${esc(CONFIG.userPic)}" onerror="this.remove()" alt=""><span>🐶</span></div><b>${esc(CONFIG.hisName)}</b></div>
+      <div class="sm-cols">
+        <div class="sm-left">${left.map(item).join("")}<div class="sm-all">All Programs ▸</div></div>
+        <div class="sm-right">${right.map(item).join("")}</div>
+      </div>
+      <div class="sm-foot">
+        <button data-act="logoff"><span>🔑</span> Log Off</button>
+        <button data-act="shutdown"><span>⏻</span> Turn Off Computer</button>
+      </div>`;
+    $("#startmenu").addEventListener("click", e => {
+      const it = e.target.closest("[data-app]");
+      if (it) { hide("#startmenu"); openApp(it.dataset.app); }
+      const act = e.target.closest("[data-act]");
+      if (act) {
+        hide("#startmenu");
+        Object.keys(wins).forEach(closeWin);
+        hide("#desktop");
+        if (act.dataset.act === "logoff") { $("#loginPass").value = ""; $("#loginMsg").className = "login-msg"; showLogin(); }
+        else show("#shutdown");
+      }
+    });
+  }
+
+  /* ---------- WINDOWS ---------- */
+  function openApp(id, opts = {}) {
+    const app = APPS[id]; if (!app) return;
+    if (wins[id]) { restore(id); return; }
+    sfx.pop();
+    const mobile = innerWidth < 720;
+    const W = Math.min(app.w || 520, innerWidth - 12);
+    const H = Math.min(app.h || 420, innerHeight - 50);
+    const n = Object.keys(wins).length;
+    const w = document.createElement("div");
+    w.className = "win " + (app.skin || "");
+    w.style.width = W + "px";
+    w.style.height = H + "px";
+    w.style.left = (mobile ? (innerWidth - W) / 2 : Math.max(6, (innerWidth - W) / 2 + n * 26 - 50)) + "px";
+    w.style.top = (mobile ? 6 : Math.max(6, (innerHeight - 40 - H) / 2 + n * 22 - 30)) + "px";
+    w.innerHTML = `
+      <div class="titlebar">
+        <span class="t-icon">${app.icon}</span><span class="t-title">${esc(app.title)}</span>
+        <div class="t-btns"><button class="b-min" title="Minimize">_</button><button class="b-max" title="Maximize">□</button><button class="b-close" title="Close">✕</button></div>
+      </div>
+      <div class="win-body"></div>`;
+    $("#windows").appendChild(w);
+
+    const cleanups = [];
+    const api = {
+      el: w, id, opts,
+      body: $(".win-body", w),
+      close: () => closeWin(id),
+      minimize: () => minimize(id),
+      onClose: fn => cleanups.push(fn),
+      setTitle: t => { $(".t-title", w).textContent = t; $(`[data-task="${id}"] .tk-title`).textContent = t; },
+      isActive: () => w.classList.contains("active") && !w.classList.contains("min"),
+    };
+    wins[id] = { el: w, api, cleanups };
+
+    // taskbar button
+    const tb = document.createElement("button");
+    tb.className = "task"; tb.dataset.task = id;
+    tb.innerHTML = `<span>${app.icon}</span><span class="tk-title">${esc(app.title)}</span>`;
+    tb.onclick = () => {
+      if (w.classList.contains("min")) restore(id);
+      else if (w.classList.contains("active")) minimize(id);
+      else focus(id);
+    };
+    $("#tasks").appendChild(tb);
+
+    // buttons
+    $(".b-close", w).onclick = () => closeWin(id);
+    $(".b-min", w).onclick = () => minimize(id);
+    $(".b-max", w).onclick = () => w.classList.toggle("max");
+    $(".titlebar", w).addEventListener("dblclick", e => { if (!e.target.closest("button")) w.classList.toggle("max"); });
+    w.addEventListener("pointerdown", () => focus(id));
+    drag(w);
+    focus(id);
+    try { app.open(api.body, api); } catch (err) { console.error(err); api.body.innerHTML = `<p style="padding:16px">this program crashed :( <br><small>${esc(err.message)}</small></p>`; }
+  }
+
+  function focus(id) {
+    Object.entries(wins).forEach(([k, v]) => {
+      v.el.classList.toggle("active", k === id);
+      const t = $(`[data-task="${k}"]`); if (t) t.classList.toggle("on", k === id);
+    });
+    if (wins[id]) wins[id].el.style.zIndex = ++z;
+  }
+  function minimize(id) {
+    const v = wins[id]; if (!v) return;
+    v.el.classList.add("min"); v.el.classList.remove("active");
+    const t = $(`[data-task="${id}"]`); if (t) t.classList.remove("on");
+  }
+  function restore(id) {
+    const v = wins[id]; if (!v) return;
+    v.el.classList.remove("min");
+    focus(id);
+  }
+  function closeWin(id) {
+    const v = wins[id]; if (!v) return;
+    v.cleanups.forEach(fn => { try { fn(); } catch (e) {} });
+    const t = $(`[data-task="${id}"]`); if (t) t.remove();
+    delete wins[id];
+    v.el.remove();
+  }
+  function drag(w) {
+    const bar = $(".titlebar", w);
+    bar.addEventListener("pointerdown", e => {
+      if (e.target.closest("button") || w.classList.contains("max")) return;
+      const sx = e.clientX, sy = e.clientY, ox = w.offsetLeft, oy = w.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+      const move = ev => {
+        w.style.left = Math.min(innerWidth - 80, Math.max(-w.offsetWidth + 80, ox + ev.clientX - sx)) + "px";
+        w.style.top = Math.min(innerHeight - 70, Math.max(0, oy + ev.clientY - sy)) + "px";
+      };
+      const up = () => { bar.removeEventListener("pointermove", move); bar.removeEventListener("pointerup", up); };
+      bar.addEventListener("pointermove", move);
+      bar.addEventListener("pointerup", up);
+    });
+  }
+
+  /* ---------- classic error/info box ---------- */
+  let dlgN = 0;
+  function alertBox(title, html, icon = "⚠️", buttons = ["OK"]) {
+    sfx.error();
+    const id = "dlg" + ++dlgN;
+    APPS[id] = {
+      title, icon, w: 360, h: 190, skin: "skin-dialog",
+      open(body, api) {
+        body.innerHTML = `<div class="dlg"><div class="dlg-ico">${icon}</div><div class="dlg-msg">${html}</div></div>
+          <div class="dlg-btns">${buttons.map(b => `<button class="xp-btn">${esc(b)}</button>`).join("")}</div>`;
+        body.querySelectorAll(".dlg-btns button").forEach(b => b.onclick = () => api.close());
+        api.onClose(() => delete APPS[id]);
+      },
+    };
+    openApp(id);
+  }
+
+  function register(id, def) { APPS[id] = def; ORDER.push(id); }
+
+  return { start, register, openApp, closeWin, minimize, focus, alert: alertBox, confetti, sfx, store, esc, audio, wins };
+})();
+
+/* 💌 the birthday letter */
+OS.register("note", {
+  title: "birthday_letter.txt", label: "birthday letter ♥", icon: "💌",
+  color: ["#ffb3dc", "#ff4fa0"], w: 540, h: 580, skin: "skin-note",
+  open(body, win) {
+    body.innerHTML = `
+      <div class="note-menu"><span>File</span><span>Edit</span><span>Format</span><span>Love</span><span>Help</span></div>
+      <div class="note-paper">
+        <div class="note-stickers"><span>✿</span><span>☆</span><span>♡</span></div>
+        <h2 class="glitter">${OS.esc(CONFIG.noteTitle)}</h2>
+        <div class="note-text"></div>
+        <div class="note-sign">${OS.esc(CONFIG.noteSign || "")}</div>
+      </div>
+      <div class="note-bar"><span></span><span class="note-status">typing...</span></div>`;
+    const paper = body.querySelector(".note-paper");
+    const out = body.querySelector(".note-text");
+    const sign = body.querySelector(".note-sign");
+    const status = body.querySelector(".note-status");
+    let timer, hearts;
+
+    function play() {
+      clearTimeout(timer);
+      out.textContent = ""; out.classList.remove("done"); sign.classList.remove("show");
+      status.textContent = "typing...";
+      const txt = CONFIG.note; let i = 0;
+      const step = () => {
+        if (i >= txt.length) { finish(); return; }
+        out.textContent += txt[i++];
+        paper.scrollTop = paper.scrollHeight;
+        const ch = txt[i - 1];
+        timer = setTimeout(step, ch === "\n" ? 260 : ch === "." || ch === "!" ? 180 : 24);
+      };
+      step();
+    }
+    function finish() {
+      clearTimeout(timer);
+      out.textContent = CONFIG.note; out.classList.add("done"); sign.classList.add("show");
+      status.textContent = "Ln " + CONFIG.note.split("\n").length + ", Col ♥";
+    }
+    paper.addEventListener("click", finish);
+    
+    win.onClose(() => { clearTimeout(timer); clearInterval(hearts); });
+    finish();   // shows the whole letter at once (no typing animation)
+  },
+});
+
+/* 📼 birthday video pop-up */
+OS.register("video", {
+  title: "Birthday Media Player", label: "birthday_video.mp4", icon: "📼",
+  color: ["#a8d8ff", "#2f5fd0"], w: 580, h: 450, skin: "skin-media",
+  open(body, win) {
+    body.innerHTML = `
+      <div class="wmp-screen">
+        <video playsinline></video>
+        <div class="wmp-fallback hidden">
+          <div class="wmp-cake">🎂</div>
+          <div class="wmp-hb glitter">HAPPY BIRTHDAY<br>${OS.esc(CONFIG.hisName.toUpperCase())}!!</div>
+          <div class="wmp-note">(put your video in assets/birthday.mp4)</div>
+        </div>
+      </div>
+      <div class="wmp-info"><span>♫ Now Playing: happy_birthday_${OS.esc(CONFIG.hisName)}.mp4 ♫ made with love by ${OS.esc(CONFIG.herName)} ♫</span></div>
+      <div class="wmp-controls">
+        <button class="wmp-play">❚❚</button>
+        <input type="range" class="seek" min="0" max="100" value="0">
+        <div class="wmp-viz">${"<i></i>".repeat(8)}</div>
+        <span>🔊</span><input type="range" class="vol" min="0" max="1" step="0.05" value="0.9">
+      </div>`;
+    const v = body.querySelector("video");
+    const fb = body.querySelector(".wmp-fallback");
+    const btn = body.querySelector(".wmp-play");
+    const seek = body.querySelector(".seek");
+    body.querySelectorAll(".wmp-viz i").forEach(i => (i.style.animationDelay = -Math.random() + "s"));
+    let usingFallback = false, melodyTimer;
+
+    function fallback() {
+      if (usingFallback) return; usingFallback = true;
+      fb.classList.remove("hidden"); v.classList.add("hidden");
+      const loop = () => { const len = OS.sfx.melody(); melodyTimer = setTimeout(loop, len * 1000 + 1200); };
+      loop();
+      btn.textContent = "❚❚";
+      btn.onclick = () => { clearTimeout(melodyTimer); btn.textContent = "▶"; btn.onclick = () => { usingFallback = false; fallback(); }; };
+    }
+
+    v.addEventListener("error", fallback);
+    v.addEventListener("timeupdate", () => { if (v.duration) seek.value = (v.currentTime / v.duration) * 100; });
+    seek.addEventListener("input", () => { if (v.duration) v.currentTime = (seek.value / 100) * v.duration; });
+    body.querySelector(".vol").addEventListener("input", e => (v.volume = e.target.value));
+    btn.onclick = () => { if (v.paused) { v.play(); btn.textContent = "❚❚"; } else { v.pause(); btn.textContent = "▶"; } };
+    v.src = CONFIG.video;
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+
+    let autoMin;
+    if (win.opts.auto) autoMin = setTimeout(() => win.minimize(), CONFIG.videoSeconds * 1000);
+    win.onClose(() => { clearTimeout(autoMin); clearTimeout(melodyTimer); v.pause(); v.removeAttribute("src"); });
+  },
+});
+
+/* 🎵 2000s mp3 player + spotify playlist */
+OS.register("music", {
+  title: "TJ-Pod Music", label: "our songs ♫", icon: "🎧",
+  color: ["#d8c2ff", "#7a4dff"], w: 430, h: 640, skin: "skin-music",
+  open(body) {
+    body.innerHTML = `
+      <div class="mp3">
+        <div class="mp3-top"><span class="mp3-brand">TJ-POD <small>2GB</small></span><span class="mp3-batt">▮▮▮▯ 76%</span></div>
+        <div class="mp3-lcd">
+          <div class="lcd-scroll"><span>♫ now playing: songs that remind me of u ♫ hit play on any track below ♫ turn it UP ♫</span></div>
+          <div class="mp3-viz">${"<i></i>".repeat(18)}</div>
+        </div>
+        <iframe src="https://open.spotify.com/embed/playlist/${encodeURIComponent(CONFIG.spotifyPlaylist)}?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <div class="mp3-btns"><span>⏮</span><span>⏯</span><span>⏭</span><span>EQ</span></div>
+        <div class="mp3-tip">full songs play if you're logged into Spotify in this browser (otherwise 30 sec previews)</div>
+      </div>`;
+    body.querySelectorAll(".mp3-viz i").forEach(i => { i.style.animationDelay = -Math.random() + "s"; i.style.animationDuration = 0.3 + Math.random() * 0.5 + "s"; });
+  },
+});
+
+/* 📷 photo album */
+OS.register("photos", {
+  title: "My Pictures", label: "our pics", icon: "🖼️",
+  color: ["#ffe08a", "#ff9a3c"], w: 620, h: 500, skin: "skin-photos",
+  open(body) {
+    const list = CONFIG.photos || [];
+    body.innerHTML = `<div class="pol-grid">${list.map((p, i) => `
+      <div class="pol" data-i="${i}"><img src="${OS.esc(p.src)}" alt=""><p>${OS.esc(p.caption || "")}</p></div>`).join("")}</div>`;
+    body.querySelectorAll(".pol img").forEach((img, i) => {
+      img.onerror = () => { img.outerHTML = `<div class="ph">add a photo here:<br>${OS.esc(list[i].src)}</div>`; };
+    });
+    body.querySelectorAll(".pol").forEach(el => (el.onclick = () => view(+el.dataset.i)));
+
+    function view(i) {
+      const old = body.querySelector(".viewer"); if (old) old.remove();
+      const p = list[i];
+      const v = document.createElement("div");
+      v.className = "viewer";
+      v.innerHTML = `<button class="vprev">‹</button><img src="${OS.esc(p.src)}" alt=""><button class="vnext">›</button>
+        <button class="vclose">✕</button><div class="vcap">${OS.esc(p.caption || "")}</div>`;
+      v.querySelector("img").onerror = e => { e.target.outerHTML = `<div class="ph">photo missing: ${OS.esc(p.src)}</div>`; };
+      v.querySelector(".vprev").onclick = () => view((i - 1 + list.length) % list.length);
+      v.querySelector(".vnext").onclick = () => view((i + 1) % list.length);
+      v.querySelector(".vclose").onclick = () => v.remove();
+      body.appendChild(v);
+      v.style.top = body.scrollTop + "px";
+    }
+  },
+});
+
+/* 📸 photobooth */
+OS.register("camera", {
+  title: "PhotoBooth 2000", label: "photobooth", icon: "📸",
+  color: ["#9df0ff", "#1fa6d8"], w: 560, h: 640, skin: "skin-camera",
+  open(body, win) {
+    const FILTERS = {
+      normal: "none",
+      "y2k glow": "saturate(1.6) contrast(1.1) brightness(1.1)",
+      "pink dream": "sepia(.35) saturate(2) hue-rotate(-30deg) brightness(1.1)",
+      "old film": "sepia(.8) contrast(1.2) brightness(.95)",
+      "b&w": "grayscale(1) contrast(1.3)",
+      alien: "hue-rotate(120deg) saturate(2)",
+    };
+    body.innerHTML = `
+      <div class="booth">
+        <div class="booth-head">✦ PHOTOBOOTH ✦</div>
+        <div class="booth-stage"><video autoplay playsinline muted></video><div class="booth-count"></div><div class="booth-flash"></div></div>
+        <div class="booth-filters">${Object.keys(FILTERS).map((f, i) => `<button class="xp-btn ${i ? "" : "on"}" data-f="${f}">${f}</button>`).join("")}</div>
+        <div class="booth-actions"><button class="xp-btn pink snap">📸 one pic</button><button class="xp-btn pink strip">🎞 4-pic strip</button></div>
+        <div class="booth-out"></div>
+      </div>`;
+    const video = body.querySelector("video");
+    const stage = body.querySelector(".booth-stage");
+    const count = body.querySelector(".booth-count");
+    const flash = body.querySelector(".booth-flash");
+    const out = body.querySelector(".booth-out");
+    let stream, filter = "none", busy = false;
+
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
+        .then(s => { stream = s; video.srcObject = s; })
+        .catch(() => { stage.insertAdjacentHTML("beforeend", `<div class="booth-err">camera is blocked :(<br>allow camera access in your browser and reopen this</div>`); });
+    } else {
+      stage.insertAdjacentHTML("beforeend", `<div class="booth-err">this browser has no camera access</div>`);
+    }
+
+    body.querySelectorAll("[data-f]").forEach(b => (b.onclick = () => {
+      body.querySelectorAll("[data-f]").forEach(x => x.classList.remove("on"));
+      b.classList.add("on"); filter = FILTERS[b.dataset.f]; video.style.filter = filter;
+    }));
+
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    async function countdown() {
+      for (let n = 3; n > 0; n--) { count.textContent = n; OS.sfx.click(); await wait(700); }
+      count.textContent = "";
+      flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
+      OS.sfx.ding();
+    }
+    function grab(w, h) {
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      const vw = video.videoWidth || 640, vh = video.videoHeight || 480;
+      const scale = Math.max(w / vw, h / vh), sw = w / scale, sh = h / scale;
+      ctx.filter = filter;
+      ctx.translate(w, 0); ctx.scale(-1, 1);
+      ctx.drawImage(video, (vw - sw) / 2, (vh - sh) / 2, sw, sh, 0, 0, w, h);
+      return c;
+    }
+    function caption(ctx, W, y) {
+      ctx.filter = "none"; ctx.fillStyle = "#e0368a"; ctx.textAlign = "center";
+      ctx.font = "bold 26px 'Patrick Hand', cursive";
+      ctx.fillText(`${CONFIG.hisName} ♥ ${CONFIG.herName[0]}  ·  ${new Date().toLocaleDateString()}`, W / 2, y);
+    }
+    function showResult(canvas, name) {
+      const url = canvas.toDataURL("image/png");
+      out.innerHTML = `<img src="${url}" alt=""><a href="${url}" download="${name}.png">⬇ save pic</a>`;
+    }
+
+    body.querySelector(".snap").onclick = async () => {
+      if (busy || !stream) return; busy = true;
+      await countdown();
+      const W = 640, H = 480, pad = 24;
+      const c = document.createElement("canvas"); c.width = W + pad * 2; c.height = H + pad * 2 + 50;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(grab(W, H), pad, pad);
+      caption(ctx, c.width, H + pad + 40);
+      showResult(c, "photobooth"); busy = false;
+    };
+    body.querySelector(".strip").onclick = async () => {
+      if (busy || !stream) return; busy = true;
+      const W = 400, H = 300, pad = 20, shots = [];
+      for (let i = 0; i < 4; i++) { await countdown(); shots.push(grab(W, H)); await wait(400); }
+      const c = document.createElement("canvas"); c.width = W + pad * 2; c.height = (H + pad) * 4 + pad + 60;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, "#ffe0f0"); g.addColorStop(1, "#d9e8ff");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
+      shots.forEach((s, i) => ctx.drawImage(s, pad, pad + i * (H + pad)));
+      caption(ctx, c.width, c.height - 22);
+      showResult(c, "photostrip"); busy = false;
+    };
+    win.onClose(() => { if (stream) stream.getTracks().forEach(t => t.stop()); });
+  },
+});
+
+/* 🧩 jigsaw (swap the pieces) */
+OS.register("jigsaw", {
+  title: "Jigsaw Puzzle", label: "jigsaw", icon: "🧩",
+  color: ["#b5ffb0", "#35b84a"], w: 520, h: 600, skin: "skin-jigsaw",
+  open(body) {
+    body.innerHTML = `
+      <div class="jig-bar">
+        <select class="jig-size"><option value="3">3x3 easy</option><option value="4" selected>4x4 normal</option><option value="5">5x5 hard</option></select>
+        <label class="xp-btn">📂 use my own pic<input type="file" accept="image/*"></label>
+        <button class="xp-btn shuffle">🔀 shuffle</button>
+        <span class="jig-moves">moves: 0</span>
+      </div>
+      <div class="jig-board"></div>
+      <div class="jig-hint">click two pieces to swap them ✦ best: <b class="best">-</b></div>`;
+    const board = body.querySelector(".jig-board");
+    const movesEl = body.querySelector(".jig-moves");
+    const sizeSel = body.querySelector(".jig-size");
+    let src = null, n = 4, order = [], pick = null, moves = 0, solved = false;
+
+    function fallbackImage() {
+      const c = document.createElement("canvas"); c.width = c.height = 480;
+      const x = c.getContext("2d");
+      const g = x.createLinearGradient(0, 0, 480, 480);
+      g.addColorStop(0, "#ff7ac2"); g.addColorStop(.5, "#ffd65a"); g.addColorStop(1, "#6fd0ff");
+      x.fillStyle = g; x.fillRect(0, 0, 480, 480);
+      for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(255,255,255,${Math.random() * .6})`; x.beginPath(); x.arc(Math.random() * 480, Math.random() * 480, 4 + Math.random() * 30, 0, 7); x.fill(); }
+      x.fillStyle = "#fff"; x.textAlign = "center"; x.font = "bold 64px 'Press Start 2P', monospace";
+      x.strokeStyle = "#c2007a"; x.lineWidth = 8;
+      x.strokeText("HBD", 240, 200); x.fillText("HBD", 240, 200);
+      x.strokeText(CONFIG.hisName, 240, 300); x.fillText(CONFIG.hisName, 240, 300);
+      x.font = "80px serif"; x.fillText("🎂", 240, 420);
+      return c.toDataURL();
+    }
+    function squareify(url, cb) {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const s = Math.min(img.width, img.height), c = document.createElement("canvas");
+          c.width = c.height = Math.min(s, 900);
+          c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, c.width, c.height);
+          cb(c.toDataURL("image/jpeg", .9));
+        } catch (e) { cb(url); }
+      };
+      img.onerror = () => cb(fallbackImage());
+      img.src = url;
+    }
+    function bestKey() { return "jig_best_" + n; }
+    function shuffle() {
+      n = +sizeSel.value; moves = 0; solved = false; pick = null;
+      order = [...Array(n * n).keys()];
+      do { for (let i = order.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; } }
+      while (order.every((v, i) => v === i));
+      render();
+    }
+    function render() {
+      const S = Math.min(440, body.clientWidth - 40);
+      const t = Math.floor(S / n);
+      board.style.gridTemplateColumns = `repeat(${n}, ${t}px)`;
+      board.innerHTML = "";
+      order.forEach((piece, pos) => {
+        const d = document.createElement("div");
+        d.className = "jig-tile" + (piece === pos ? " right" : "") + (pick === pos ? " pick" : "");
+        d.style.width = d.style.height = t + "px";
+        d.style.backgroundImage = `url("${src}")`;
+        d.style.backgroundSize = `${t * n}px ${t * n}px`;
+        d.style.backgroundPosition = `${-(piece % n) * t}px ${-Math.floor(piece / n) * t}px`;
+        d.onclick = () => tap(pos);
+        board.appendChild(d);
+      });
+      movesEl.textContent = "moves: " + moves;
+      const b = OS.store.get(bestKey(), null);
+      body.querySelector(".best").textContent = b ? b + " moves" : "-";
+    }
+    function tap(pos) {
+      if (solved) return;
+      if (pick === null) { pick = pos; OS.sfx.click(); }
+      else if (pick === pos) pick = null;
+      else {
+        [order[pick], order[pos]] = [order[pos], order[pick]];
+        pick = null; moves++; OS.sfx.pop();
+        if (order.every((v, i) => v === i)) {
+          solved = true;
+          const b = OS.store.get(bestKey(), null);
+          if (!b || moves < b) OS.store.set(bestKey(), moves);
+          setTimeout(() => { OS.sfx.win(); OS.confetti(); OS.alert("Puzzle complete!", `you solved it in <b>${moves}</b> moves!! 🧩✨`, "🏆"); }, 250);
+        }
+      }
+      render();
+    }
+    sizeSel.onchange = shuffle;
+    body.querySelector(".shuffle").onclick = shuffle;
+    body.querySelector("input[type=file]").onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => squareify(r.result, s => { src = s; shuffle(); });
+      r.readAsDataURL(f);
+    };
+    squareify(CONFIG.puzzleImage, s => { src = s; shuffle(); });
+  },
+});
+
+/* 🔢 sudoku with win/loss record */
+OS.register("sudoku", {
+  title: "Sudoku", label: "sudoku", icon: "🔢",
+  color: ["#ffd0d0", "#ff5a5a"], w: 470, h: 640, skin: "skin-sudoku",
+  open(body, win) {
+    const LEVELS = { easy: 38, medium: 46, hard: 53 };
+    body.innerHTML = `
+      <div class="sdk-top">
+        <select class="sdk-level"><option>easy</option><option selected>medium</option><option>hard</option></select>
+        <span class="sdk-hearts"></span>
+        <span class="sdk-lcd sdk-time">00:00</span>
+      </div>
+      <div class="sdk-grid"></div>
+      <div class="sdk-pad">${[1,2,3,4,5,6,7,8,9].map(d => `<button data-d="${d}">${d}</button>`).join("")}<button data-d="0">⌫</button></div>
+      <div class="sdk-top" style="margin-top:10px">
+        <div class="sdk-stats"></div>
+        <div><button class="xp-btn sdk-new">new game</button> <button class="xp-btn sdk-quit">give up</button></div>
+      </div>`;
+    const gridEl = body.querySelector(".sdk-grid");
+    let puzzle, solution, cells, sel = -1, mistakes = 0, start = 0, timer, over = false, touched = false;
+
+    /* ---- generator ---- */
+    const ok = (g, i, v) => {
+      const r = (i / 9) | 0, c = i % 9, br = r - (r % 3), bc = c - (c % 3);
+      for (let k = 0; k < 9; k++) {
+        if (g[r * 9 + k] === v || g[k * 9 + c] === v) return false;
+        if (g[(br + ((k / 3) | 0)) * 9 + bc + (k % 3)] === v) return false;
+      }
+      return true;
+    };
+    const shuffled = () => [1,2,3,4,5,6,7,8,9].sort(() => Math.random() - 0.5);
+    function fill(g) {
+      const i = g.indexOf(0); if (i < 0) return true;
+      for (const v of shuffled()) { if (ok(g, i, v)) { g[i] = v; if (fill(g)) return true; g[i] = 0; } }
+      return false;
+    }
+    function count(g, limit = 2) {
+      const i = g.indexOf(0); if (i < 0) return 1;
+      let n = 0;
+      for (let v = 1; v <= 9 && n < limit; v++) { if (ok(g, i, v)) { g[i] = v; n += count(g, limit - n); g[i] = 0; } }
+      return n;
+    }
+    function make(holes) {
+      const g = Array(81).fill(0); fill(g);
+      const sol = g.slice(), p = g.slice();
+      let removed = 0;
+      for (const i of [...Array(81).keys()].sort(() => Math.random() - 0.5)) {
+        if (removed >= holes) break;
+        const keep = p[i]; p[i] = 0;
+        if (count(p.slice()) !== 1) p[i] = keep; else removed++;
+      }
+      return [p, sol];
+    }
+
+    /* ---- stats ---- */
+    const stats = () => OS.store.get("sudoku", { won: 0, lost: 0, best: null });
+    function drawStats() {
+      const s = stats();
+      const best = s.best == null ? "-" : fmt(s.best);
+      body.querySelector(".sdk-stats").innerHTML = `won <b>${s.won}</b> · lost <b>${s.lost}</b> · best <b>${best}</b>`;
+    }
+    function record(won) {
+      const s = stats(), t = Math.floor((Date.now() - start) / 1000);
+      if (won) { s.won++; if (s.best == null || t < s.best) s.best = t; } else s.lost++;
+      OS.store.set("sudoku", s); drawStats();
+    }
+    const fmt = t => String((t / 60) | 0).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+
+    /* ---- game ---- */
+    function newGame() {
+      [puzzle, solution] = make(LEVELS[body.querySelector(".sdk-level").value]);
+      cells = puzzle.slice(); sel = -1; mistakes = 0; over = false; touched = false;
+      start = Date.now(); clearInterval(timer);
+      timer = setInterval(() => { if (!over) body.querySelector(".sdk-time").textContent = fmt(Math.floor((Date.now() - start) / 1000)); }, 1000);
+      body.querySelector(".sdk-time").textContent = "00:00";
+      render(); drawStats();
+    }
+    function render() {
+      body.querySelector(".sdk-hearts").textContent = "♥".repeat(3 - mistakes) + "♡".repeat(mistakes);
+      gridEl.innerHTML = "";
+      const sr = (sel / 9) | 0, sc = sel % 9, sv = sel >= 0 ? cells[sel] : 0;
+      cells.forEach((v, i) => {
+        const r = (i / 9) | 0, c = i % 9;
+        const d = document.createElement("div");
+        let cls = "sdk-cell";
+        if (puzzle[i]) cls += " given";
+        if (c === 2 || c === 5) cls += " br";
+        if (r === 2 || r === 5) cls += " bb";
+        if (sel >= 0) {
+          if (i === sel) cls += " sel";
+          else if (sv && v === sv) cls += " same";
+          else if (r === sr || c === sc || (((r / 3) | 0) === ((sr / 3) | 0) && ((c / 3) | 0) === ((sc / 3) | 0))) cls += " peer";
+        }
+        if (v && v !== solution[i]) cls += " bad";
+        d.className = cls; d.textContent = v || "";
+        d.onclick = () => { sel = i; render(); };
+        gridEl.appendChild(d);
+      });
+    }
+    function put(d) {
+      if (over || sel < 0 || puzzle[sel]) return;
+      touched = true;
+      cells[sel] = d;
+      if (d && d !== solution[sel]) {
+        mistakes++; OS.sfx.error();
+        if (mistakes >= 3) {
+          over = true; render(); record(false);
+          OS.alert("Game over", "3 mistakes - this one goes in the <b>lost</b> pile 💔<br>try again?", "❌");
+          return;
+        }
+      } else if (d) OS.sfx.click();
+      render();
+      if (cells.every((v, i) => v === solution[i])) {
+        over = true; record(true); OS.sfx.win(); OS.confetti();
+        OS.alert("You win!!", `solved in <b>${body.querySelector(".sdk-time").textContent}</b> 🧠✨`, "🏆");
+      }
+    }
+    body.querySelectorAll(".sdk-pad button").forEach(b => (b.onclick = () => put(+b.dataset.d)));
+    const key = e => {
+      if (!win.isActive()) return;
+      if (/^[1-9]$/.test(e.key)) put(+e.key);
+      else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") put(0);
+      else if (sel >= 0 && e.key.startsWith("Arrow")) {
+        e.preventDefault();
+        const m = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        sel = (sel + m + 81) % 81; render();
+      }
+    };
+    document.addEventListener("keydown", key);
+    body.querySelector(".sdk-new").onclick = () => { if (touched && !over) record(false); newGame(); };
+    body.querySelector(".sdk-quit").onclick = () => {
+      if (over) return;
+      over = true; record(false); cells = solution.slice(); render();
+      OS.alert("Gave up", "here's the answer. counted as a loss 😔", "🏳️");
+    };
+    body.querySelector(".sdk-level").onchange = newGame;
+    win.onClose(() => { clearInterval(timer); document.removeEventListener("keydown", key); });
+    newGame();
+  },
+});
+
+/* ♟ chess: vs computer, pass & play, or a live online room by link */
+OS.register("chess", {
+  title: "Chess", label: "chess ♟", icon: "♟️",
+  color: ["#c9f29b", "#5a8f2c"], w: 800, h: 610, skin: "skin-chess",
+  open(body, win) {
+    const PREFIX = "tjos-bday-chess-";
+    const GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+    const VAL = { p: 1, n: 3, b: 3.2, r: 5, q: 9, k: 0 };
+    const game = new Chess();
+    let mode = "ai", myColor = "w", flipped = false, sel = null, lastMove = null, ended = false;
+    let peer = null, conn = null, oppName = "", myName = OS.store.get("chess_name", "");
+
+    const inviteCode = new URLSearchParams(location.search).get("chess");
+
+    body.innerHTML = `
+      <div class="chess-side">
+        <div class="chess-title">♟ CHESS ♟</div>
+        <div class="chess-tabs">
+          <button data-m="ai">vs computer</button><button data-m="online">online</button><button data-m="local">pass & play</button>
+        </div>
+        <div class="chess-panel"></div>
+        <div class="chess-status"></div>
+        <div class="chess-row"><button class="cbtn grey c-new">new game</button><button class="cbtn grey c-resign">resign</button><button class="cbtn grey c-flip">flip</button></div>
+        <div class="chess-rec"></div>
+      </div>
+      <div class="chess-board"></div>`;
+    const boardEl = body.querySelector(".chess-board");
+    const panel = body.querySelector(".chess-panel");
+    const statusEl = body.querySelector(".chess-status");
+
+    /* ---------------- record ---------------- */
+    const hist = () => OS.store.get("chess_hist", []);
+    function record(res, opp) {
+      const h = hist(); h.unshift({ res, opp, mode, date: new Date().toLocaleDateString() });
+      OS.store.set("chess_hist", h.slice(0, 100)); drawRecord();
+    }
+    function drawRecord() {
+      const h = hist();
+      const w = h.filter(g => g.res === "W").length, l = h.filter(g => g.res === "L").length, d = h.filter(g => g.res === "D").length;
+      body.querySelector(".chess-rec").innerHTML = `
+        <div>my record</div>
+        <div class="wld"><span class="w">${w}W</span><span class="l">${l}L</span><span class="d">${d}D</span></div>
+        <div class="chess-hist">${h.length ? h.map(g => `<div><span>${g.res === "W" ? "🏆" : g.res === "L" ? "💀" : "🤝"} vs ${OS.esc(g.opp)}</span><span>${g.date}</span></div>`).join("") : "<div>no games yet</div>"}</div>`;
+    }
+
+    /* ---------------- board ---------------- */
+    function render() {
+      boardEl.innerHTML = "";
+      const b = game.board();
+      const files = "abcdefgh";
+      const flip = flipped;
+      const checkSq = game.in_check() ? findKing(game.turn()) : null;
+      const targets = sel ? game.moves({ square: sel, verbose: true }).map(m => m.to) : [];
+      for (let ri = 0; ri < 8; ri++) for (let fi = 0; fi < 8; fi++) {
+        const r = flip ? 7 - ri : ri, f = flip ? 7 - fi : fi;
+        const sq = files[f] + (8 - r);
+        const p = b[r][f];
+        const d = document.createElement("div");
+        d.className = "sq " + ((r + f) % 2 ? "d" : "l");
+        if (lastMove && (lastMove.from === sq || lastMove.to === sq)) d.classList.add("last");
+        if (sel === sq) d.classList.add("sel");
+        if (checkSq === sq) d.classList.add("check");
+        if (fi === 7) d.insertAdjacentHTML("beforeend", `<span class="coord r">${8 - r}</span>`);
+        if (ri === 7) d.insertAdjacentHTML("beforeend", `<span class="coord f">${files[f]}</span>`);
+        if (p) d.insertAdjacentHTML("beforeend", `<span class="pc ${p.color}">${GLYPH[p.type]}︎</span>`);
+        if (targets.includes(sq)) d.insertAdjacentHTML("beforeend", p ? `<span class="ring"></span>` : `<span class="dot"></span>`);
+        d.onclick = () => clickSq(sq);
+        boardEl.appendChild(d);
+      }
+      status();
+    }
+    function findKing(color) {
+      const b = game.board();
+      for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { const p = b[r][f]; if (p && p.type === "k" && p.color === color) return "abcdefgh"[f] + (8 - r); }
+    }
+    function canMove() {
+      if (ended || game.game_over()) return false;
+      if (mode === "local") return true;
+      if (mode === "online" && !conn) return false;
+      return game.turn() === myColor;
+    }
+    function clickSq(sq) {
+      if (!canMove()) return;
+      const p = game.get(sq);
+      if (sel) {
+        const mv = game.moves({ square: sel, verbose: true }).find(m => m.to === sq);
+        if (mv) { doMove({ from: sel, to: sq, promotion: "q" }, true); return; }
+      }
+      sel = p && p.color === game.turn() ? sq : null;
+      render();
+    }
+    function doMove(m, mine) {
+      const res = game.move(m);
+      if (!res) return;
+      sel = null; lastMove = { from: res.from, to: res.to };
+      res.captured ? OS.sfx.pop() : OS.sfx.click();
+      if (mine && mode === "online" && conn) conn.send({ t: "move", from: m.from, to: m.to, promotion: m.promotion || "q" });
+      render();
+      checkEnd();
+      if (mode === "ai" && !game.game_over() && game.turn() !== myColor) setTimeout(aiMove, 350);
+    }
+    function checkEnd() {
+      if (!game.game_over() || ended) return;
+      ended = true;
+      let res = "D", text = "draw 🤝";
+      if (game.in_checkmate()) {
+        const loser = game.turn();
+        if (mode === "local") text = (loser === "w" ? "black" : "white") + " wins by checkmate!";
+        else { res = loser === myColor ? "L" : "W"; text = res === "W" ? "CHECKMATE - you win!! 🏆" : "checkmate... you lost 💀"; }
+      }
+      if (mode !== "local") record(res, opponent());
+      status(text);
+      if (res === "W") { OS.sfx.win(); OS.confetti(50); }
+    }
+    function opponent() { return mode === "ai" ? "Computer 🤖" : oppName || "friend"; }
+    function status(force) {
+      if (force) { statusEl.textContent = force; return; }
+      if (ended) return;
+      if (mode === "online" && !conn) { statusEl.textContent = "not connected yet"; return; }
+      const t = game.turn() === "w" ? "white" : "black";
+      let s = mode === "local" ? `${t} to move` : game.turn() === myColor ? "your move" : `${opponent()} is thinking...`;
+      if (game.in_check()) s += " · CHECK!";
+      statusEl.textContent = s;
+    }
+
+    /* ---------------- tiny computer brain (2-ply) ---------------- */
+    function material() {
+      let s = 0;
+      game.board().forEach(row => row.forEach(p => { if (p) s += (p.color === "b" ? 1 : -1) * VAL[p.type]; }));
+      return s;
+    }
+    function score() {
+      if (game.in_checkmate()) return game.turn() === "b" ? -999 : 999;
+      if (game.in_draw()) return 0;
+      return material();
+    }
+    function aiMove() {
+      if (ended) return;
+      const aiColor = game.turn();
+      const sign = aiColor === "b" ? 1 : -1;
+      let best = null, bestVal = -Infinity;
+      for (const m of game.moves({ verbose: true })) {
+        game.move(m);
+        let worst = Infinity;
+        const replies = game.moves({ verbose: true });
+        if (!replies.length) worst = sign * score();
+        for (const r of replies) { game.move(r); worst = Math.min(worst, sign * score()); game.undo(); }
+        game.undo();
+        const v = worst + Math.random() * 0.4 + (m.flags.includes("c") ? 0.1 : 0);
+        if (v > bestVal) { bestVal = v; best = m; }
+      }
+      if (best) doMove({ from: best.from, to: best.to, promotion: "q" }, false);
+    }
+
+    /* ---------------- online (peer to peer, no server needed) ---------------- */
+    function killPeer() { try { conn && conn.close(); } catch (e) {} try { peer && peer.destroy(); } catch (e) {} conn = null; peer = null; }
+    const code = () => Math.random().toString(36).slice(2, 7).toUpperCase();
+    function link(c) { return location.origin + location.pathname + "?chess=" + c; }
+    function host() {
+      killPeer();
+      const c = code();
+      panel.querySelector(".c-info").innerHTML = "creating room...";
+      peer = new Peer(PREFIX + c);
+      peer.on("open", () => {
+        panel.querySelector(".c-info").innerHTML = `room code: <b>${c}</b><div class="linkbox">${OS.esc(link(c))}</div><button class="cbtn c-copy">copy invite link</button><div>send the link, the game starts when they join. you're white ♔</div>`;
+        panel.querySelector(".c-copy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(link(c)); panel.querySelector(".c-copy").textContent = "copied ✓"; };
+      });
+      peer.on("connection", c2 => { if (conn) { c2.close(); return; } wire(c2, "w"); });
+      peer.on("error", e => (panel.querySelector(".c-info").textContent = "error: " + e.type + " - try again"));
+    }
+    function join(raw) {
+      let c = (raw || "").trim();
+      if (c.includes("chess=")) c = c.split("chess=")[1].split("&")[0];
+      c = c.toUpperCase();
+      if (!c) return;
+      killPeer();
+      panel.querySelector(".c-info").textContent = "connecting to room " + c + "...";
+      peer = new Peer();
+      peer.on("open", () => wire(peer.connect(PREFIX + c, { reliable: true }), "b"));
+      peer.on("error", e => (panel.querySelector(".c-info").textContent = e.type === "peer-unavailable" ? "room not found - check the code (host must keep their window open)" : "error: " + e.type));
+    }
+    function wire(c, color) {
+      c.on("open", () => {
+        conn = c; myColor = color; flipped = color === "b";
+        game.reset(); ended = false; lastMove = null; sel = null;
+        c.send({ t: "hello", name: myName || "player" });
+        panel.querySelector(".c-info").innerHTML = `connected ✓ you are <b>${color === "w" ? "white" : "black"}</b>`;
+        OS.sfx.ding(); render();
+      });
+      c.on("data", d => {
+        if (d.t === "hello") { oppName = d.name; panel.querySelector(".c-info").innerHTML = `playing vs <b>${OS.esc(oppName)}</b> · you are ${myColor === "w" ? "white" : "black"}`; render(); }
+        if (d.t === "move") doMove({ from: d.from, to: d.to, promotion: d.promotion }, false);
+        if (d.t === "resign") { if (!ended) { ended = true; record("W", opponent()); status(opponent() + " resigned - you win! 🏆"); OS.sfx.win(); } }
+        if (d.t === "new") { game.reset(); ended = false; lastMove = null; sel = null; render(); }
+      });
+      c.on("close", () => { if (conn === c) { conn = null; status("opponent left the room"); } });
+    }
+
+    /* ---------------- panels ---------------- */
+    function setMode(m) {
+      if (m !== "online") killPeer();
+      mode = m; ended = false; sel = null; lastMove = null; game.reset();
+      body.querySelectorAll(".chess-tabs button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+      if (m === "ai") {
+        myColor = "w"; flipped = false;
+        panel.innerHTML = `<div>you're white, the computer is black. it's not a grandmaster, don't worry 🤖</div>`;
+      } else if (m === "local") {
+        flipped = false;
+        panel.innerHTML = `<div>one device, two players. take turns ♟</div>`;
+      } else {
+        panel.innerHTML = `
+          <div>your name</div><input class="c-name" placeholder="e.g. TJ" value="${OS.esc(myName)}">
+          <button class="cbtn c-host">create room + get link</button>
+          <div>or join someone's room:</div>
+          <input class="c-code" placeholder="paste link or room code" value="${OS.esc(inviteCode || "")}">
+          <button class="cbtn grey c-join">join room</button>
+          <div class="c-info"></div>`;
+        const nm = panel.querySelector(".c-name");
+        nm.oninput = () => { myName = nm.value.trim(); OS.store.set("chess_name", myName); };
+        panel.querySelector(".c-host").onclick = host;
+        panel.querySelector(".c-join").onclick = () => join(panel.querySelector(".c-code").value);
+      }
+      render();
+    }
+    body.querySelectorAll(".chess-tabs button").forEach(b => (b.onclick = () => setMode(b.dataset.m)));
+    body.querySelector(".c-new").onclick = () => {
+      if (mode !== "local" && !ended && game.history().length > 1) record("L", opponent());
+      game.reset(); ended = false; sel = null; lastMove = null;
+      if (mode === "online" && conn) conn.send({ t: "new" });
+      render();
+    };
+    body.querySelector(".c-resign").onclick = () => {
+      if (ended || !game.history().length) return;
+      ended = true;
+      if (mode === "online" && conn) conn.send({ t: "resign" });
+      if (mode !== "local") record("L", opponent());
+      status("you resigned 🏳️");
+    };
+    body.querySelector(".c-flip").onclick = () => { flipped = !flipped; render(); };
+    win.onClose(killPeer);
+
+    drawRecord();
+    setMode(inviteCode ? "online" : "ai");
+  },
+});
+
+/* 🐍 snake, pixel LCD style */
+OS.register("snake", {
+  title: "Snake II", label: "snake", icon: "🐍",
+  color: ["#d4ff8a", "#5cae1a"], w: 380, h: 560, skin: "skin-snake",
+  open(body, win) {
+    body.innerHTML = `
+      <div class="snk-shell">
+        <div class="snk-brand">K-1000 ✦ snake II</div>
+        <canvas width="320" height="320"></canvas>
+        <div class="snk-score"><span class="sc">SCORE 0</span><span class="hi">HI 0</span></div>
+      </div>
+      <div class="snk-pad">
+        <span></span><button data-d="u">▲</button><span></span>
+        <button data-d="l">◀</button><button data-d="p">●</button><button data-d="r">▶</button>
+        <span></span><button data-d="d">▼</button><span></span>
+      </div>`;
+    const cv = body.querySelector("canvas"), x = cv.getContext("2d");
+    const N = 16, C = 20, BG = "#9bbc0f", D1 = "#0f380f", D2 = "#306230";
+    const DIRS = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] };
+    let snake, dir, nextDir, food, score, hi = OS.store.get("snake_hi", 0), state = "ready", loop, speed;
+
+    function reset() {
+      snake = [[8, 8], [7, 8], [6, 8]]; dir = nextDir = "r"; score = 0; speed = 150;
+      placeFood(); draw();
+    }
+    function placeFood() {
+      do { food = [(Math.random() * N) | 0, (Math.random() * N) | 0]; } while (snake.some(s => s[0] === food[0] && s[1] === food[1]));
+    }
+    function heart(px, py) {
+      const m = ["01100110", "11111111", "11111111", "01111110", "00111100", "00011000"];
+      const s = C / 8;
+      m.forEach((row, r) => [...row].forEach((b, c) => { if (b === "1") x.fillRect(px + c * s, py + 3 + r * s, s, s); }));
+    }
+    function draw() {
+      x.fillStyle = BG; x.fillRect(0, 0, 320, 320);
+      x.fillStyle = "#8bac0f";
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if ((i + j) % 2) x.fillRect(i * C, j * C, C, C);
+      x.fillStyle = D1; heart(food[0] * C, food[1] * C);
+      snake.forEach((s, i) => { x.fillStyle = i ? D2 : D1; x.fillRect(s[0] * C + 1, s[1] * C + 1, C - 2, C - 2); });
+      x.fillStyle = D1; x.textAlign = "center"; x.font = "12px 'Press Start 2P', monospace";
+      if (state === "ready") { x.fillText("PRESS ● OR SPACE", 160, 150); x.fillText("TO START", 170, 175); }
+      if (state === "paused") x.fillText("PAUSED", 160, 160);
+      if (state === "over") { x.fillText("GAME OVER", 160, 145); x.fillText("PRESS ● TO RETRY", 160, 175); }
+      body.querySelector(".sc").textContent = "SCORE " + score;
+      body.querySelector(".hi").textContent = "HI " + hi;
+    }
+    function step() {
+      dir = nextDir;
+      const h = [snake[0][0] + DIRS[dir][0], snake[0][1] + DIRS[dir][1]];
+      if (h[0] < 0 || h[1] < 0 || h[0] >= N || h[1] >= N || snake.some(s => s[0] === h[0] && s[1] === h[1])) {
+        state = "over"; clearTimeout(loop); OS.sfx.error();
+        if (score > hi) { hi = score; OS.store.set("snake_hi", hi); }
+        draw(); return;
+      }
+      snake.unshift(h);
+      if (h[0] === food[0] && h[1] === food[1]) { score += 10; speed = Math.max(60, speed - 4); OS.sfx.click(); placeFood(); }
+      else snake.pop();
+      draw();
+      loop = setTimeout(step, speed);
+    }
+    function press(d) {
+      if (d === "p") {
+        if (state === "ready" || state === "over") { if (state === "over") reset(); state = "play"; step(); }
+        else if (state === "play") { state = "paused"; clearTimeout(loop); draw(); }
+        else if (state === "paused") { state = "play"; step(); }
+        return;
+      }
+      const opp = { u: "d", d: "u", l: "r", r: "l" };
+      if (opp[d] !== dir) nextDir = d;
+      if (state === "ready") { state = "play"; step(); }
+    }
+    body.querySelectorAll(".snk-pad button").forEach(b => (b.onclick = () => press(b.dataset.d)));
+    const key = e => {
+      if (!win.isActive()) return;
+      const m = { ArrowUp: "u", w: "u", ArrowDown: "d", s: "d", ArrowLeft: "l", a: "l", ArrowRight: "r", d: "r", " ": "p" }[e.key];
+      if (m) { e.preventDefault(); press(m); }
+    };
+    document.addEventListener("keydown", key);
+    let tx, ty;
+    cv.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    cv.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) < 15 && Math.abs(dy) < 15) return press("p");
+      press(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "r" : "l") : (dy > 0 ? "d" : "u"));
+    });
+    win.onClose(() => { clearTimeout(loop); document.removeEventListener("keydown", key); });
+    reset();
+  },
+});
+
+/* 📜 Allama Iqbal - Shikwa & Jawab-e-Shikwa
+   Add more stanzas in the same format: { n, ur: [6 lines], ro: [6 lines], en: [6 lines] } */
+const IQBAL = {
+  shikwa: {
+    title: "شکوہ", name: "Shikwa", year: 1909,
+    intro: "Shikwa (The Complaint) - Iqbal speaks to God on behalf of the Muslims, asking why the faithful have fallen while others rise.",
+    total: 31,
+    stanzas: [
+      { n: 1,
+        ur: ["کیوں زیاں کار بنوں سود فراموش رہوں", "فکر فردا نہ کروں محو غم دوش رہوں", "نالے بلبل کے سنوں اور ہمہ تن گوش رہوں", "ہم نوا میں بھی کوئی گل ہوں کہ خاموش رہوں", "جرأت آموز مری تاب سخن ہے مجھ کو", "شکوہ اللہ سے خاکم بدہن ہے مجھ کو"],
+        ro: ["Kyun ziyaan-kaar banoon, sood-faramosh rahoon", "Fikr-e-farda na karoon, mehv-e-gham-e-dosh rahoon", "Naale bulbul ke sunoon aur hama-tan gosh rahoon", "Hum-nawa main bhi koi gul hoon ke khamosh rahoon", "Jur'at-aamoz meri taab-e-sukhan hai mujh ko", "Shikwa Allah se, khakam-ba-dahan, hai mujh ko"],
+        en: ["Why should I accept loss and forget what I could gain?", "Why not think of tomorrow, instead of drowning in yesterday's grief?", "Why should I just sit and listen to the nightingale's cries?", "I sing too - am I some flower, that I should stay silent?", "My gift for words has made me bold:", "forgive me for saying it - I have a complaint against God."] },
+      { n: 2,
+        ur: ["ہے بجا شیوۂ تسلیم میں مشہور ہیں ہم", "قصۂ درد سناتے ہیں کہ مجبور ہیں ہم", "ساز خاموش ہیں فریاد سے معمور ہیں ہم", "نالہ آتا ہے اگر لب پہ تو معذور ہیں ہم", "اے خدا شکوۂ ارباب وفا بھی سن لے", "خوگر حمد سے تھوڑا سا گلہ بھی سن لے"],
+        ro: ["Hai baja shewa-e-tasleem mein mashhoor hain hum", "Qissa-e-dard sunate hain ke majboor hain hum", "Saaz-e-khamosh hain, faryaad se maamoor hain hum", "Naala aata hai agar lab pe to maazoor hain hum", "Ae Khuda! Shikwa-e-arbaab-e-wafa bhi sun le", "Khoogar-e-hamd se thora sa gila bhi sun le"],
+        en: ["It's true, we are known for accepting whatever comes,", "but we tell this painful story because we have no choice.", "We are a silent instrument, full of unspoken cries;", "if a sigh escapes our lips, forgive us.", "O God, hear the complaint of the faithful too -", "from those used only to praising You, hear a little grievance too."] },
+      { n: 3,
+        ur: ["تھی تو موجود ازل سے ہی تری ذات قدیم", "پھول تھا زیب چمن پر نہ پریشاں تھی شمیم", "شرط انصاف ہے اے صاحب الطاف عمیم", "بوئے گل پھیلتی کس طرح جو ہوتی نہ نسیم", "ہم کو جمعیت خاطر یہ پریشانی تھی", "ورنہ امت ترے محبوب کی دیوانی تھی"],
+        ro: ["Thi to maujood azal se hi teri zaat-e-qadeem", "Phool tha zeb-e-chaman, par na pareshan thi shameem", "Shart-e-insaaf hai, ae Sahib-e-altaaf-e-ameem", "Boo-e-gul phailti kis tarah jo hoti na naseem", "Hum ko jamiat-e-khatir ye pareshani thi", "Warna ummat tere Mehboob ki deewani thi?"],
+        en: ["Your eternal Being existed from the very beginning;", "the rose adorned the garden, but its fragrance had not spread.", "Be fair, O Lord of endless kindness -", "how would the rose's scent have travelled without the breeze?", "For us, this restless struggle was our peace of mind;", "otherwise, was the nation of Your Beloved simply mad?"] },
+    ],
+  },
+  jawab: {
+    title: "جواب شکوہ", name: "Jawab-e-Shikwa", year: 1913,
+    intro: "Jawab-e-Shikwa (The Answer to the Complaint) - God replies, and turns the complaint back on the people who stopped living up to their faith.",
+    total: 36,
+    stanzas: [
+      { n: 1,
+        ur: ["دل سے جو بات نکلتی ہے اثر رکھتی ہے", "پر نہیں طاقت پرواز مگر رکھتی ہے", "قدسی الاصل ہے رفعت پہ نظر رکھتی ہے", "خاک سے اٹھتی ہے گردوں پہ گزر رکھتی ہے", "عشق تھا فتنہ گر و سرکش و چالاک مرا", "آسماں چیر گیا نالۂ بیباک مرا"],
+        ro: ["Dil se jo baat nikalti hai asar rakhti hai", "Par nahin, taqat-e-parwaz magar rakhti hai", "Qudsi-ul-asl hai, rifat pe nazar rakhti hai", "Khaak se uthti hai, gardoon pe guzar rakhti hai", "Ishq tha fitna-gar o sarkash o chalaak mera", "Aasman cheer gaya naala-e-bebaak mera"],
+        en: ["Words that come from the heart have power.", "They have no wings, and yet they can fly.", "Holy in origin, they always aim high;", "they rise from the dust and pass through the heavens.", "My love was restless, rebellious and clever -", "my fearless cry tore straight through the sky."] },
+      { n: 2,
+        ur: ["پیر گردوں نے کہا سن کے کہیں ہے کوئی", "بولے سیارے سر عرش بریں ہے کوئی", "چاند کہتا تھا نہیں اہل زمیں ہے کوئی", "کہکشاں کہتی تھی پوشیدہ یہیں ہے کوئی", "کچھ جو سمجھا مرے شکوے کو تو رضواں سمجھا", "مجھے جنت سے نکالا ہوا انساں سمجھا"],
+        ro: ["Peer-e-gardoon ne kaha sun ke, kahin hai koi", "Bole sayyare, sar-e-arsh-e-bareen hai koi", "Chaand kehta tha, nahin! Ahl-e-zameen hai koi", "Kehkashan kehti thi, posheeda yahin hai koi", "Kuch jo samjha mere shikwe ko to Rizwan samjha", "Mujhe jannat se nikala hua insaan samjha"],
+        en: ["The ancient sky heard it and said, \"someone is out there.\"", "The planets said, \"someone is up at the highest Throne.\"", "The moon said, \"no - it's someone from the earth.\"", "The Milky Way said, \"someone is hiding right here.\"", "The only one who understood my complaint was Rizwan, keeper of Paradise -", "he took me for the human who was sent out of Heaven."] },
+      { n: 36,
+        ur: ["عقل ہے تیری سپر عشق ہے شمشیر تری", "مرے درویش خلافت ہے جہانگیر تری", "ما سوا اللہ کے لیے آگ ہے تکبیر تری", "تو مسلماں ہو تو تقدیر ہے تدبیر تری", "کی محمدؐ سے وفا تو نے تو ہم تیرے ہیں", "یہ جہاں چیز ہے کیا لوح و قلم تیرے ہیں"],
+        ro: ["Aql hai teri sipar, ishq hai shamsheer teri", "Mere darvesh! Khilafat hai jahangeer teri", "Ma-siwa-Allah ke liye aag hai takbeer teri", "Tu Musalman ho to taqdeer hai tadbeer teri", "Ki Muhammad (ﷺ) se wafa tu ne to hum tere hain", "Ye jahan cheez hai kya, Lauh-o-Qalam tere hain"],
+        en: ["Reason is your shield, love is your sword.", "My humble dervish, your rule can conquer the world.", "Your cry of \"Allahu Akbar\" is fire to everything but God.", "If you are truly Muslim, your effort becomes your destiny.", "If you stay faithful to Muhammad (ﷺ), then We are yours -", "what is this world? The Tablet and the Pen are yours."] },
+    ],
+  },
+};
+
+OS.register("iqbal", {
+  title: "Kulliyat-e-Iqbal", label: "iqbal ✒", icon: "📜",
+  color: ["#ffe9b8", "#c08a2c"], w: 600, h: 620, skin: "skin-iqbal",
+  open(body) {
+    let which = "shikwa", show = { ur: true, ro: true, en: true };
+    function draw() {
+      const p = IQBAL[which];
+      body.innerHTML = `
+        <div class="iq-head"><h2>${p.title}</h2><p>${p.name} · Allama Muhammad Iqbal · ${p.year}</p></div>
+        <div class="iq-tabs">
+          <button data-p="shikwa" class="${which === "shikwa" ? "on" : ""}">Shikwa</button>
+          <button data-p="jawab" class="${which === "jawab" ? "on" : ""}">Jawab-e-Shikwa</button>
+          <span style="width:10px"></span>
+          <button data-s="ur" class="${show.ur ? "on" : ""}">اردو</button>
+          <button data-s="ro" class="${show.ro ? "on" : ""}">roman</button>
+          <button data-s="en" class="${show.en ? "on" : ""}">english</button>
+        </div>
+        <div class="iq-list">
+          <p class="iq-intro">${p.intro}</p>
+          ${p.stanzas.map(s => `
+            <div class="stanza">
+              <div class="st-num">BAND ${s.n}</div>
+              ${show.ur ? `<div class="st-urdu">${s.ur.join("<br>")}</div>` : ""}
+              ${show.ro ? `<div class="st-roman">${s.ro.join("<br>")}</div>` : ""}
+              ${show.en ? `<div class="st-eng">${s.en.join("<br>")}</div>` : ""}
+            </div>`).join("")}
+          <p class="iq-more">${p.stanzas.length} of ${p.total} bands added so far ✦ add the rest in js/apps/iqbal.js</p>
+        </div>`;
+      body.querySelectorAll("[data-p]").forEach(b => (b.onclick = () => { which = b.dataset.p; draw(); body.scrollTop = 0; }));
+      body.querySelectorAll("[data-s]").forEach(b => (b.onclick = () => { show[b.dataset.s] = !show[b.dataset.s]; if (!show.ur && !show.ro && !show.en) show.en = true; draw(); }));
+    }
+    draw();
+  },
+});
+
+/* 🗑 the recycle bin, full of things we don't need anymore */
+OS.register("trash", {
+  title: "Recycle Bin", label: "Recycle Bin (full)", icon: "🗑️",
+  color: ["#e9f3ff", "#8aa6c8"], w: 600, h: 430, skin: "skin-trash",
+  open(body) {
+    const FILES = [
+      { name: "boring_birthdays_before_this_one.zip", ico: "🗜️", msg: "This file is corrupted. Those birthdays didn't have a custom website, so they don't count." },
+      { name: "my_bad_moods.mp3", ico: "🎵", msg: "Cannot play file. Bad moods have been permanently replaced with <b>you</b>." },
+      { name: "homework_i_skipped_to_make_this.docx", ico: "📄", msg: "Worth it." },
+      { name: "every_argument_we_had.txt", ico: "📝", msg: "File is empty. We made up every single time." },
+      { name: "the_distance.exe", ico: "⚙️", msg: "distance.exe has stopped working.<br>Windows is checking for a solution... solution found: facetime." },
+      { name: "single_era.jpg", ico: "🖼️", msg: "This image could not be displayed. It's ancient history." },
+      { name: "overthinking.bat", ico: "🦇", msg: "Access denied. Overthinking is not allowed on birthdays." },
+      { name: TJ_JOKES(), ico: "🤡", msg: "Restore this file?", restore: true },
+    ];
+    function TJ_JOKES() { return CONFIG.hisName + "s_bad_jokes.txt"; }
+    body.innerHTML = `
+      <div class="tr-bar"><button class="xp-btn tr-empty">🗑 Empty Recycle Bin</button><button class="xp-btn tr-restore">↩ Restore all items</button></div>
+      <div class="tr-wrap">
+        <div class="tr-side"><div class="box"><b>Recycle Bin Tasks</b><br><br>${FILES.length} items<br>things we left behind ✿<br><br><i>double-click a file to open it</i></div></div>
+        <div class="tr-files">${FILES.map((f, i) => `<div class="tr-file" data-i="${i}"><span>${f.ico}</span>${OS.esc(f.name)}</div>`).join("")}</div>
+      </div>`;
+    const openFile = i => {
+      const f = FILES[i];
+      if (f.restore) OS.alert(f.name, "Are you sure you want to restore this file?<br><br>...restored. i lied, they're actually funny 🙄♡", "♻️");
+      else OS.alert(f.name, f.msg, "⚠️");
+    };
+    body.querySelectorAll(".tr-file").forEach(el => {
+      el.ondblclick = () => openFile(+el.dataset.i);
+      if (matchMedia("(pointer: coarse)").matches) el.onclick = () => openFile(+el.dataset.i);
+    });
+    body.querySelector(".tr-empty").onclick = () => OS.alert("Error deleting file", "Cannot empty the Recycle Bin.<br>Some things can't be deleted - like how much i like you.", "❌");
+    body.querySelector(".tr-restore").onclick = () => OS.alert("Restore", "Nice try. These stay in the trash where they belong.", "🙅");
+  },
+});
+
+OS.start();
+  </script>
 </body>
 </html>
