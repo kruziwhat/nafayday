@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>✿ happy birthday TJ ✿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;700&family=Patrick+Hand&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ BOOT SCREEN ============ -->
+  <div id="boot" class="screen">
+    <div class="boot-center">
+      <div class="boot-logo">
+        <div class="boot-orb"><span>♥</span></div>
+        <div class="boot-word">
+          <div class="boot-small">Khadija&reg;</div>
+          <div class="boot-big">TJ<span>os</span></div>
+          <div class="boot-ed">birthday edition</div>
+        </div>
+      </div>
+      <div class="boot-bar"><div class="boot-blocks"><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="boot-foot">
+      <span>Copyright &copy; 1985-2006 Khadija Corporation</span>
+      <span class="boot-skip">click anywhere to skip</span>
+    </div>
+  </div>
+
+  <!-- ============ LOGIN SCREEN ============ -->
+  <div id="login" class="screen hidden">
+    <div class="xp-top"></div>
+    <div class="xp-mid">
+      <div class="xp-left">
+        <div class="xp-logo">TJ<span>os</span></div>
+        <div class="xp-begin">To begin, click your user name</div>
+      </div>
+      <div class="xp-divider"></div>
+      <div class="xp-right">
+        <div class="xp-user" id="xpUser">
+          <div class="xp-pic"><img id="loginPic" alt=""><span class="login-pic-fallback">🐶</span></div>
+          <div class="xp-uinfo">
+            <div class="login-name"></div>
+            <form id="loginForm" class="hidden" autocomplete="off">
+              <div class="xp-plabel">Type your password</div>
+              <div class="xp-prow">
+                <input id="loginPass" type="password">
+                <button type="submit" class="login-go" title="Log in">➜</button>
+                <button type="button" class="login-hint" title="Password hint">?</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div id="loginMsg" class="login-msg"></div>
+      </div>
+    </div>
+    <div class="xp-bottom">
+      <button class="xp-off" type="button"><span>⏻</span> Turn off computer</button>
+      <span class="xp-note">After you log on, the birthday starts.<br>Made by Khadija, obviously.</span>
+    </div>
+  </div>
+
+  <!-- ============ WELCOME ============ -->
+  <div id="welcome" class="screen hidden">
+    <div class="xp-top"></div>
+    <div class="xp-mid"><div class="welcome-text">welcome</div></div>
+    <div class="xp-bottom"></div>
+  </div>
+
+  <!-- ============ DESKTOP ============ -->
+  <div id="desktop" class="screen hidden">
+    <div class="wallpaper"></div>
+
+    <div id="icons"></div>
+    <div id="trashIcon"></div>
+
+    <div id="guestBanner" class="hidden">♟ you've been invited to a chess game ♟</div>
+
+    <div id="windows"></div>
+
+    <div id="startmenu" class="hidden"></div>
+
+    <div id="taskbar">
+      <button id="startBtn"><span class="start-heart">♥</span><i>start</i></button>
+      <div class="quick">
+        <span title="love">💗</span><span title="music">🎵</span>
+      </div>
+      <div id="tasks"></div>
+      <div class="tray">
+        <span title="volume">🔊</span><span title="msn">🦋</span>
+        <span id="trayClock">--:--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SHUTDOWN ============ -->
+  <div id="shutdown" class="screen hidden">
+    <div class="shutdown-text">It's now safe to turn off<br>your computer.</div>
+    <div class="shutdown-sub">(or click to log back in ♡)</div>
+  </div>
+
+  
+  <!-- libraries (stored locally so nothing breaks) -->
+  <script src="lib/chess.js"></script>
+  <script src="lib/peerjs.min.js"></script>
+
+  <!-- the site -->
+  <script src="js/config.js"></script>
+  <script src="js/os.js"></script>
+  <script src="js/apps/note.js"></script>
+  <script src="js/apps/video.js"></script>
+  <script src="js/apps/music.js"></script>
+  <script src="js/apps/photos.js"></script>
+  <script src="js/apps/camera.js"></script>
+  <script src="js/apps/jigsaw.js"></script>
+  <script src="js/apps/sudoku.js"></script>
+  <script src="js/apps/chessgame.js"></script>
+  <script src="js/apps/snake.js"></script>
+  <script src="js/apps/iqbal.js"></script>
+  <script src="js/apps/trash.js"></script>
+  <script>OS.start();</script>
+</body>
+</html>
