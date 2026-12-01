@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>✿ happy birthday TJ ✿</title>
+  <title>✿ happy birthday Nafay ✿</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;700&family=Patrick+Hand&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
   <style>
 /* =========================================================
-   TJos ✿ frutiger aero x windows xp x y2k glitter
+   DJos ✿ frutiger aero x windows xp x y2k glitter
    ========================================================= */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
@@ -132,7 +132,7 @@ button { font-family: inherit; }
 #desktop { z-index: 10; }
 .wallpaper {
   position: absolute; inset: 0;
-  background: #3a6ea5 url("assets/wallpaper.jpg") center / cover no-repeat;
+  background: #3a6ea5 url("wallpaper.jpg") center / cover no-repeat;
 }
 
 /* icons */
@@ -523,7 +523,7 @@ select, input[type=text] { font: 12px Tahoma, sans-serif; padding: 3px 4px; bord
         <div class="boot-orb"><span>♥</span></div>
         <div class="boot-word">
           <div class="boot-small">Khadija&reg;</div>
-          <div class="boot-big">TJ<span>os</span></div>
+          <div class="boot-big">DJ<span>os</span></div>
           <div class="boot-ed">birthday edition</div>
         </div>
       </div>
@@ -540,7 +540,7 @@ select, input[type=text] { font: 12px Tahoma, sans-serif; padding: 3px 4px; bord
     <div class="xp-top"></div>
     <div class="xp-mid">
       <div class="xp-left">
-        <div class="xp-logo">TJ<span>os</span></div>
+        <div class="xp-logo">DJ<span>os</span></div>
         <div class="xp-begin">To begin, click your user name</div>
       </div>
       <div class="xp-divider"></div>
@@ -621,42 +621,38 @@ const CONFIG = {
   // login screen
   password: "Khadija123",
   hint: "I ♥ dJ",
-  userPic: "assets/tj.jpg",          // his picture on the login screen (optional)
+  userPic: "profile.jpg",          // his picture on the login screen (optional)
 
   // pop-up video right after login
-  video: "assets/birthday.mp4",       // drop your video in the assets folder with this name
+  video: "birthday.mp4",       // drop your video in the assets folder with this name
   videoSeconds: 15,                   // minimizes itself after this many seconds
 
   // music player
   spotifyPlaylist: "2D0l3wtPYFjYpzycTaVLGq",
 
   // jigsaw (he can also upload his own pic inside the game)
-  puzzleImage: "assets/puzzle.jpg",
+  puzzleImage: "puzzle.jpg",
 
   // photo album - add as many as you want
   photos: [
-    { src: "assets/photos/1.jpg", caption: "us being us" },
-    { src: "assets/photos/2.jpg", caption: "that one day" },
-    { src: "assets/photos/3.jpg", caption: "my fav pic of u" },
-    { src: "assets/photos/4.jpg", caption: "core memory" },
+    { src: "photo1.jpg", caption: "us being us" },
+    { src: "photo2.jpg", caption: "that one day" },
+    { src: "photo3.jpg", caption: "my fav pic of u" },
+    { src: "photo4.jpg", caption: "core memory" },
   ],
 
   // the birthday letter (use `backticks` so you can write on multiple lines)
   noteTitle: "happy birthday nafay!!",
   note: `hiii birthday boy ♡
 
-this is just a preview so you can see how the letter types itself out - Khadija will swap in the real words soon.
+i promised u 6months ago ill make u a website for ur bday, this isnt too grand bcz i dont have enough time, but i hope u like it - as much as it is.
 
-happy birthday to my favourite person!! i made you a whole little computer from 2006 because a normal card was way too boring for you.
-
-go click around. play chess with me. lose at sudoku. look at our pictures. listen to our songs.
-
-i hope this year is the best one yet.`,
-  noteSign: "- yours, K ♥",
+I love you so much, i hope u have the best day ever and get well rlly soon. `,
+  noteSign: "- yours, dj",
 };
 
 /* =========================================================
-   TJos - the fake 2000s operating system
+   DJos - the fake 2000s operating system
    (boot -> login -> desktop -> windows -> taskbar)
    ========================================================= */
 const OS = (() => {
@@ -669,8 +665,8 @@ const OS = (() => {
 
   /* ---------- tiny save system (stays in the browser) ---------- */
   const store = {
-    get(k, d) { try { const v = localStorage.getItem("tjos_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem("tjos_" + k, JSON.stringify(v)); } catch (e) {} },
+    get(k, d) { try { const v = localStorage.getItem("djos_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("djos_" + k, JSON.stringify(v)); } catch (e) {} },
   };
 
   /* ---------- sounds (made in code, no files needed) ---------- */
@@ -1039,7 +1035,7 @@ OS.register("video", {
         <div class="wmp-fallback hidden">
           <div class="wmp-cake">🎂</div>
           <div class="wmp-hb glitter">HAPPY BIRTHDAY<br>${OS.esc(CONFIG.hisName.toUpperCase())}!!</div>
-          <div class="wmp-note">(put your video in assets/birthday.mp4)</div>
+          <div class="wmp-note">(upload birthday.mp4 to show the video here)</div>
         </div>
       </div>
       <div class="wmp-info"><span>♫ Now Playing: happy_birthday_${OS.esc(CONFIG.hisName)}.mp4 ♫ made with love by ${OS.esc(CONFIG.herName)} ♫</span></div>
@@ -1081,12 +1077,12 @@ OS.register("video", {
 
 /* 🎵 2000s mp3 player + spotify playlist */
 OS.register("music", {
-  title: "TJ-Pod Music", label: "our songs ♫", icon: "🎧",
+  title: "DJ-Pod Music", label: "our songs ♫", icon: "🎧",
   color: ["#d8c2ff", "#7a4dff"], w: 430, h: 640, skin: "skin-music",
   open(body) {
     body.innerHTML = `
       <div class="mp3">
-        <div class="mp3-top"><span class="mp3-brand">TJ-POD <small>2GB</small></span><span class="mp3-batt">▮▮▮▯ 76%</span></div>
+        <div class="mp3-top"><span class="mp3-brand">DJ-POD <small>2GB</small></span><span class="mp3-batt">▮▮▮▯ 76%</span></div>
         <div class="mp3-lcd">
           <div class="lcd-scroll"><span>♫ now playing: songs that remind me of u ♫ hit play on any track below ♫ turn it UP ♫</span></div>
           <div class="mp3-viz">${"<i></i>".repeat(18)}</div>
@@ -1191,7 +1187,7 @@ OS.register("camera", {
     function caption(ctx, W, y) {
       ctx.filter = "none"; ctx.fillStyle = "#e0368a"; ctx.textAlign = "center";
       ctx.font = "bold 26px 'Patrick Hand', cursive";
-      ctx.fillText(`${CONFIG.hisName} ♥ ${CONFIG.herName[0]}  ·  ${new Date().toLocaleDateString()}`, W / 2, y);
+      ctx.fillText(`${CONFIG.hisName} ♥ dj  ·  ${new Date().toLocaleDateString()}`, W / 2, y);
     }
     function showResult(canvas, name) {
       const url = canvas.toDataURL("image/png");
@@ -1472,7 +1468,7 @@ OS.register("chess", {
   title: "Chess", label: "chess ♟", icon: "♟️",
   color: ["#c9f29b", "#5a8f2c"], w: 800, h: 610, skin: "skin-chess",
   open(body, win) {
-    const PREFIX = "tjos-bday-chess-";
+    const PREFIX = "djos-bday-chess-";
     const GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
     const VAL = { p: 1, n: 3, b: 3.2, r: 5, q: 9, k: 0 };
     const game = new Chess();
@@ -1678,7 +1674,7 @@ OS.register("chess", {
         panel.innerHTML = `<div>one device, two players. take turns ♟</div>`;
       } else {
         panel.innerHTML = `
-          <div>your name</div><input class="c-name" placeholder="e.g. TJ" value="${OS.esc(myName)}">
+          <div>your name</div><input class="c-name" placeholder="e.g. DJ" value="${OS.esc(myName)}">
           <button class="cbtn c-host">create room + get link</button>
           <div>or join someone's room:</div>
           <input class="c-code" placeholder="paste link or room code" value="${OS.esc(inviteCode || "")}">
@@ -1894,9 +1890,9 @@ OS.register("trash", {
       { name: "the_distance.exe", ico: "⚙️", msg: "distance.exe has stopped working.<br>Windows is checking for a solution... solution found: facetime." },
       { name: "single_era.jpg", ico: "🖼️", msg: "This image could not be displayed. It's ancient history." },
       { name: "overthinking.bat", ico: "🦇", msg: "Access denied. Overthinking is not allowed on birthdays." },
-      { name: TJ_JOKES(), ico: "🤡", msg: "Restore this file?", restore: true },
+      { name: DJ_JOKES(), ico: "🤡", msg: "Restore this file?", restore: true },
     ];
-    function TJ_JOKES() { return CONFIG.hisName + "s_bad_jokes.txt"; }
+    function DJ_JOKES() { return CONFIG.hisName + "s_bad_jokes.txt"; }
     body.innerHTML = `
       <div class="tr-bar"><button class="xp-btn tr-empty">🗑 Empty Recycle Bin</button><button class="xp-btn tr-restore">↩ Restore all items</button></div>
       <div class="tr-wrap">
